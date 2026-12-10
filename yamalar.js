@@ -61,3 +61,46 @@
   }
   if (document.body) ekle(); else document.addEventListener('DOMContentLoaded', ekle);
 })();
+
+/* TROLL MODU - menü, buton ve başlık yazılarını saçma şeylerle değiştirir (sadece ekranda görünen yazı, veri değişmez).
+   Kapatmak için adresin sonuna ?normal ekle. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) return;
+  var SACMA = ['Yarım Elma', 'Bakkal Amca', 'Çay Demle', 'Mantı Modu', 'Simit Hesapla', 'Cacık Ayarları', 'Sus Pus', 'Hocam Ben Anlamadım',
+    'Kuru Fasulye', 'Patates Tarlası', 'Terlik Fırlat', 'Ceviz Kabuğu', 'Hacı Abi', 'Poğaça Zamanı', 'Ağlama Duvarı', 'Kedi Videosu',
+    'Salam FC Büyük Takım', 'Dolmuş Durağı', 'Komşu Teyze', 'Çorba İç', 'Gizli Menü', 'Sınav Yok Yaşa', 'Bi Dakika Bi Dakika', 'Hayırlı Olsun'];
+  var OZEL = { 'Ayarlar': 'Çay Ocağı', 'Kaydet': 'Tamam Abi', 'İptal': 'Vazgeçtim Valla', 'Sil': 'Yok Et Gitsin', 'Ekle': 'Hop Buraya',
+    'Arşiv': 'Bodrum Kat', 'Günlük Tekrar': 'Günlük Mantı', 'Profil': 'Kimlik Çıkar', 'Geri': 'Ters Dön', 'Tamam': 'Oldu Mu Şimdi' };
+  var SEL = 'button,h1,h2,h3,h4,label,th,option,summary,[role=tab],nav *,a';
+  var SKIP = 'textarea,input,[contenteditable],.katex,#salam-fc-katman,script,style,.cropper-container';
+  function hash(s) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return Math.abs(x); }
+  function sacma(k) { return OZEL[k] || SACMA[hash(k) % SACMA.length]; }
+  function fixText(n) {
+    if (n.__troll === n.nodeValue) return;
+    var k = n.nodeValue.trim();
+    if (k.length < 2 || k.length > 30 || /^[\d\s\W]+$/.test(k) || /salam|fc/i.test(k)) return;
+    n.nodeValue = n.nodeValue.replace(k, sacma(k));
+    n.__troll = n.nodeValue;
+  }
+  function fixEl(el) {
+    try {
+      if (el.closest(SKIP)) return;
+      for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) fixText(c);
+      ['title', 'placeholder'].forEach(function (a) {
+        var v = el.getAttribute && el.getAttribute(a);
+        if (v && v.length > 1 && v.length < 40 && el.__ta !== v) { var r = sacma(v.trim()); el.setAttribute(a, r); el.__ta = r; }
+      });
+    } catch (e) {}
+  }
+  function run() {
+    document.querySelectorAll(SEL + ',[title],[placeholder]').forEach(fixEl);
+  }
+  var bekle = false;
+  function planla() { if (bekle) return; bekle = true; requestAnimationFrame(function () { bekle = false; run(); }); }
+  function basla() {
+    run();
+    new MutationObserver(planla).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+})();

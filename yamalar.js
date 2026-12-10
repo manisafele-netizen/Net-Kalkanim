@@ -335,3 +335,84 @@
   function basla() { sozKur(); metinKur(); }
   if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
 })();
+
+/* TROLL V5: dönen logo, sallanan başlıklar, YKS sayacı şakası, kılıç sayacı (seviye atlama), sahte yükleme, tıklama sesi/titreşimi, imleç izi. ?normal ile kapanır. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) return;
+  function r(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function basla() {
+    var st = document.createElement('style');
+    st.textContent = '@keyframes nkDon{to{transform:rotate(360deg)}}' +
+      '@keyframes nkSal{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}' +
+      '@keyframes nkZip{0%,100%{transform:translateY(0)}30%{transform:translateY(-12px) rotate(-12deg)}60%{transform:translateY(0) rotate(12deg)}}' +
+      'img[src*="logo.png"]{animation:nkDon 9s linear infinite !important}' +
+      'h1,h2,h3{animation:nkSal 3.2s ease-in-out infinite}' +
+      '.nk-zip{animation:nkZip .8s ease !important}' +
+      '@keyframes nkIz{from{opacity:.9;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(0,26px) scale(.4)}}';
+    document.head.appendChild(st);
+
+    // YKS sayacı şakası
+    var YKS = ['Salam FC maçına 2 gün', 'Kılıç bilenmesine 5 gün', 'Yazlık sınavına 0 gün (şaka)', 'Simit kuyruğu: 14 kişi', 'Hocanın sabrına 1 gün', 'Dünyanın sonuna 17 gün (tahmini)', 'Çay demlenmesine 3 dk'];
+    setInterval(function () { var b = document.getElementById('yks-countdown-badge'); if (b) b.textContent = r(YKS); }, 4000);
+
+    // navigasyon ikonları ara sıra zıplar
+    setInterval(function () {
+      var n = document.querySelectorAll('#bottom-nav .nav-btn'); if (!n.length) return;
+      var e = n[Math.floor(Math.random() * n.length)]; e.classList.add('nk-zip'); setTimeout(function () { e.classList.remove('nk-zip'); }, 900);
+    }, 7000);
+
+    // kılıç sayacı: her dokunuş +1, her 10'da seviye atlar
+    var RUTBE = ['Kılıç Çırağı', 'Fileci', 'Salam FC Yedeği', 'Meydan Okuyucu', 'Orta Saha Kılıcı', 'Forvet Şövalyesi', 'Kaptan', 'Efsane', 'Mitoloji'];
+    var sayi = 0;
+    var hud = document.createElement('div');
+    hud.style.cssText = 'position:fixed;left:8px;top:8px;z-index:2147483644;pointer-events:none;background:rgba(15,23,42,.78);color:#fff;font:800 12px system-ui,sans-serif;padding:6px 10px;border-radius:10px;';
+    function hudYaz() { hud.textContent = '🗡️ ' + sayi + ' · ' + RUTBE[Math.min(Math.floor(sayi / 10), RUTBE.length - 1)]; }
+    hudYaz(); document.body.appendChild(hud);
+    function toast(t) {
+      var d = document.createElement('div'); d.textContent = t;
+      d.style.cssText = 'position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);z-index:2147483646;pointer-events:none;background:#ff7d1f;color:#fff;font:900 20px system-ui,sans-serif;padding:14px 20px;border-radius:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .5s;';
+      document.body.appendChild(d); setTimeout(function () { d.style.opacity = '0'; }, 1800); setTimeout(function () { d.remove(); }, 2400);
+    }
+    document.addEventListener('pointerdown', function () {
+      sayi++; hudYaz();
+      if (sayi % 10 === 0) toast('SEVİYE ATLADIN! 🗡️\n' + RUTBE[Math.min(sayi / 10, RUTBE.length - 1)]);
+      try { if (navigator.vibrate && Math.random() < 0.15) navigator.vibrate([40, 30, 40]); } catch (e) {}
+      try {
+        if (window.speechSynthesis && Math.random() < 0.03) {
+          var u = new SpeechSynthesisUtterance(r(['Salam efse ce', 'Salam f c peşini bırakmaz', 'Kılıcını çek', 'Net kılıcım']));
+          u.lang = 'tr-TR'; u.rate = 1.1; speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }, true);
+
+    // sahte yükleme ekranı
+    function yukle() {
+      var o = document.createElement('div');
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(15,23,42,.92);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 18px system-ui,sans-serif;text-align:center;padding:20px;';
+      var m = r(['Salam FC yükleniyor…', 'Kılıç bileniyor…', 'File örülüyor…', 'Hocaya soruluyor…', 'Çay demleniyor…']);
+      o.innerHTML = '<div style="font-size:44px;animation:nkDon 1s linear infinite">🗡️</div><div style="margin-top:12px">' + m + '</div><div id="nk-yuz" style="margin-top:8px;font-size:34px">%0</div>';
+      document.body.appendChild(o);
+      var p = 0, iv = setInterval(function () {
+        p += 11 + Math.random() * 14; if (p > 99) { p = 99; clearInterval(iv); setTimeout(function () { o.remove(); }, 900); }
+        var y = o.querySelector('#nk-yuz'); if (y) y.textContent = '%' + Math.floor(p);
+      }, 250);
+      setTimeout(yukle, 150000 + Math.random() * 150000);
+    }
+    setTimeout(yukle, 70000);
+
+    // imleç/parmak izi: hareket ederken küçük kılıçlar düşer
+    var son = 0;
+    document.addEventListener('pointermove', function (ev) {
+      var t = Date.now(); if (t - son < 90) return; son = t;
+      var e = document.createElement('div'); e.textContent = r(['🗡️', '✨', '🥅']);
+      e.style.cssText = 'position:fixed;left:' + ev.clientX + 'px;top:' + ev.clientY + 'px;z-index:2147483644;pointer-events:none;font-size:16px;animation:nkIz .8s ease-out forwards;';
+      document.body.appendChild(e); setTimeout(function () { e.remove(); }, 850);
+    }, true);
+
+    // sekme başlığı döner
+    var BASLIK = ['Net Kılıcım 🗡️', 'Salam FC seni görüyor 👀', 'Ders çalış bakalım 📚', 'Kılıç çekildi ⚔️', 'File yırtıldı 🥅', '(1) Salam FC mesaj attı'];
+    setInterval(function () { document.title = r(BASLIK); }, 3500);
+  }
+  if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+})();

@@ -473,6 +473,17 @@
 (function () {
   'use strict';
   if (/[?&]normal\b/.test(location.search)) { window.__nkNotif = function () {}; return; }
+  var KISILER = [
+    ['Annem', ['Oğlum yemek hazır, kılıcı bırak da gel.', 'Komşunun oğlu dört doktora yetişmiş, sen hâlâ filede takılı kalmışsın.', 'Gelirken simit al ama kılıçla bölme, anlaştık mı?', 'Çayı demledim, soğutma, sonra net çözersin.', 'Ceketini al, hava soğuk, Salam FC de dışarıda bekliyor.']],
+    ['Aşkım 💕', ['Bugün çok güzel kılıç çektin, gözlerim doldu.', 'Seni düşünüyorum, filede takıldım yine.', 'Akşam film mi izleyelim, soru mu çözelim? Film.', 'Salam FC\'yi bırak da bana bak biraz.', 'Bir tane daha net yaparsan seni dünyanın en iyi kılıç ustası ilan ederim.']],
+    ['Dedem', ['Benim zamanımda net yoktu, balık vardı evladım.', 'Kılıcı bileyle ama parmağını kesme.', 'Bu telefon ne ya, ben radyodan anlarım.', 'Bir çay koy, hayat bu, acele etme.', 'Sınav dediğin kolay, bir ceviz kır, bir ceviz ye.']],
+    ['Salam FC', ['Bugün 3-0 yendik, sen de üç soru çözsen fena olmaz.', 'Kaptan seni istiyor, forma hazır, kılıcı getir.', 'Taraftar toplandı, sen hâlâ konu tekrarında mısın?', 'Transfer listesinde adın var, ama önce deneme.', 'Antrenman 7\'de, kılıç ve file ikisi de şart.']],
+    ['Halam (Cumhurbaşkanı)', ['Meclisten yazıyorum evladım, bugün karar çıktı: 40 net şart.', 'Basın toplantım var, sen soru çöz, sonra konuşuruz.', 'Kabine toplandı, kılıç yasası oy birliğiyle geçti.', 'Devlet sırrı: yarın tatil, ama sadece sana söylüyorum.', 'Tören var, kılıç tak, ama kınına koy.']],
+    ['Deniz', ['Abi ders çalıştım diyorum ama çaldığım şey gitar çıktı.', 'Gel çay içelim, beş dakika dedik üç saat oldu.', 'Salam FC maçına bilet buldum bro, gel.', 'Bu soruyu çözdüm sandım, meğer başka soruymuş.']],
+    ['Emirhan', ['Kılıcımı filede unuttum, bakabilir misin?', 'Yeni sürüm çıktı, logo dönüyor, çok mutluyum.', 'Net Kılıcım\'ı kim yaptı? Muhtemelen deha biri.', 'Ben yine geç kaldım ama net güzel.']],
+    ['Deha', ['Ben matematiği çözdüm, sonuç: çay.', 'Formül buldum: kılıç çarpı file bölü uyku.', 'Hocaya sordum, o da bilmiyormuş.', 'Üç saattir tek soru çözüyorum ama çok derin düşünüyorum.']],
+    ['Kemal Abi 🎬', ['Hacı bu işler böyle olmaz, önce bir çay içelim.', 'Ben ne yapayım şimdi, soru da kılıç da elimde kaldı.', 'Aman diyeyim, filede balık var sanıp kılıç çekmeyin.', 'Düşünüyorum, düşünüyorum, çay soğudu.']]
+  ];
   var KAYNAK = ['Salam FC', 'Hocam', 'Kılıç Ustası', 'Komşu Teyze', 'Filenin Bekçisi', 'Bakkal Mehmet Amca'];
   function r(a) { return a[Math.floor(Math.random() * a.length)]; }
   var aktif = null;
@@ -510,7 +521,13 @@
     ust.appendChild(ik); ust.appendChild(ad); ust.appendChild(zm); ust.appendChild(ok);
     var b = document.createElement('div'); b.textContent = baslik; b.style.cssText = 'font-size:14.5px;font-weight:600;line-height:20px;';
     var g = document.createElement('div'); g.textContent = govde; g.style.cssText = 'font-size:14px;line-height:20px;color:' + sec + ';margin-top:1px;';
-    el.appendChild(ust); el.appendChild(b); el.appendChild(g); document.body.appendChild(el); aktif = el;
+    var satir = document.createElement('div'); satir.style.cssText = 'display:flex;align-items:center;gap:12px;';
+    var kol = document.createElement('div'); kol.style.cssText = 'flex:1;min-width:0;'; kol.appendChild(b); kol.appendChild(g);
+    var hash = 0; for (var q = 0; q < baslik.length; q++) hash = (hash * 31 + baslik.charCodeAt(q)) | 0;
+    var av = document.createElement('div'); av.textContent = baslik.replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, '').charAt(0).toLocaleUpperCase('tr-TR');
+    av.style.cssText = 'flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;background:hsl(' + (Math.abs(hash) % 360) + ',55%,45%);';
+    satir.appendChild(kol); satir.appendChild(av);
+    el.appendChild(ust); el.appendChild(satir); document.body.appendChild(el); aktif = el;
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.style.transform = 'translateY(0)'; }); });
     var x0 = 0, dx = 0, sur = false;
     el.addEventListener('pointerdown', function (e) { sur = true; x0 = e.clientX; dx = 0; el.style.transition = 'none'; e.stopPropagation(); });
@@ -522,9 +539,7 @@
   }
   window.__nkNotif = function (baslik, govde) {
     var m = String(govde || '');
-    var p = /^\W*([^:]{2,24}):\s*(.+)$/.exec(m);
-    if (!baslik && p) { baslik = p[1].replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, ''); m = p[2]; }
-    m = m.replace(/^[^A-Za-z0-9ÇĞİÖŞÜçğıöşü"'(]+/, '');
+    if (baslik !== 'Başarım') { var k = r(KISILER); baslik = k[0]; m = r(k[1]); }
     baslik = baslik || r(KAYNAK);
     try {
       if (window.Notification && Notification.permission === 'granted' && document.hidden && navigator.serviceWorker) {

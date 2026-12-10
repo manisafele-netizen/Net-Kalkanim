@@ -484,6 +484,14 @@
     ['Deha', ['Ben matematiği çözdüm, sonuç: çay.', 'Formül buldum: kılıç çarpı file bölü uyku.', 'Hocaya sordum, o da bilmiyormuş.', 'Üç saattir tek soru çözüyorum ama çok derin düşünüyorum.']],
     ['Kemal Abi 🎬', ['Hacı bu işler böyle olmaz, önce bir çay içelim.', 'Ben ne yapayım şimdi, soru da kılıç da elimde kaldı.', 'Aman diyeyim, filede balık var sanıp kılıç çekmeyin.', 'Düşünüyorum, düşünüyorum, çay soğudu.']]
   ];
+  var ADLER = [
+    ['Salam FC Mağaza 🛍️', ['SON 3 DAKİKA! Forma + kılıç + file paketi %90 indirimde.', 'Sepetinde kılıç unutuldu, yanına bir de file önerelim mi?', 'Sadece bugün: iki kılıç alana üçüncü file hediye!', 'Efsane Cuma bitti ama biz bitmedik: her şey %70 indirimde.']],
+    ['Kılıç Market 🛒', ['Yeni sezon kılıçlar geldi! Kargo bedava, pişmanlık ücretsiz.', 'Kılıç bileme hizmeti kapında: ilk bileme bizden.', 'Net Kılıcım üyelerine özel: %50 indirim kodu: SALAMFC.', 'Stok tükeniyor! Son 2 adet kılıç, 14 kişi sepetinde.']],
+    ['Fileci Hasan Reklam 📢', ['Balıkçı filesi, voleybol filesi, kaleci filesi: hepsi tek yerde.', 'Filemi görmeden karar verme! Ücretsiz keşif, ücretsiz çay.', 'Deste deste file, kat kat indirim: %60!']],
+    ['Simit Saray 🥯', ['Sıcak simit çıktı! İkinci simit %80 indirimli.', 'Ders arası simit kampanyası: 3 al, hayat boyu hatırla.', 'Susamlı simit + çay menüsü %40 indirimde, sınav stresi bedava.']],
+    ['Çay Kervanı ☕', ['Demlik indirimde! Çay hiç bitmesin diye %65 indirim.', 'Bir çay al, ikincisini kılıçla kes, üçüncüsü bizden.', 'Sabah çayı kampanyası: ilk yudum %100 indirimli.']],
+    ['Hocam Dershanesi 🎓', ['Kayıtlar başladı! Peşin ödemede %99 indirim, ders yok.', 'Deneme kitabı alana kılıç ve file hediye!', 'Net garantili kurs: net yoksa kılıç iade.']]
+  ];
   var KAYNAK = ['Salam FC', 'Hocam', 'Kılıç Ustası', 'Komşu Teyze', 'Filenin Bekçisi', 'Bakkal Mehmet Amca'];
   function r(a) { return a[Math.floor(Math.random() * a.length)]; }
   var aktif = null;
@@ -539,7 +547,7 @@
   }
   window.__nkNotif = function (baslik, govde) {
     var m = String(govde || '');
-    if (baslik !== 'Başarım') { var k = r(KISILER); baslik = k[0]; m = r(k[1]); }
+    if (baslik !== 'Başarım') { var k = Math.random() < 0.55 ? r(ADLER) : r(KISILER); baslik = k[0]; m = r(k[1]); }
     baslik = baslik || r(KAYNAK);
     try {
       if (window.Notification && Notification.permission === 'granted' && document.hidden && navigator.serviceWorker) {
@@ -555,4 +563,44 @@
     document.removeEventListener('pointerdown', once, true);
     try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
   }, true);
+})();
+
+/* KAMPANYALAR: alttan çıkan indirim kartı (geri sayımlı, kapatılabilir) + üstte kayan kampanya şeridi. ?normal ile kapanır. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) return;
+  function r(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var KAMP = [['%99 İNDİRİM', 'Salam FC Büyük Kılıç Festivali', 'Hemen Al'], ['%70 İNDİRİM', 'Fileler kelepir, kılıçlar bedava gibi', 'Sepete At'],
+    ['1 AL 3 ÖDE', 'Sadece bugün: bir kılıç al, üç tane öde', 'Fırsatı Yakala'], ['KARGO BEDAVA', 'Kılıç, file ve simit paketi kapında', 'Sipariş Ver'], ['%85 İNDİRİM', 'Çay Kervanı x Net Kılıcım ortak kampanya', 'İncele']];
+  var SERIT = ['🔥 BÜYÜK KILIÇ FESTİVALİ — %99 İNDİRİM', '🛒 Kargo bedava, pişmanlık ücretsiz', '🥅 Salam FC Mağaza: file alana kılıç hediye', '☕ Çay Kervanı: ilk yudum bedava',
+    '🎓 Hocam Dershanesi: net yoksa kılıç iade', '📢 Son 3 dakika, tükenmeden kap!', '🥯 Simit Saray: ikinci simit %80 indirimli'];
+  function basla() {
+    var st = document.createElement('style');
+    st.textContent = '@keyframes nkKay{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}@keyframes nkPop{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}';
+    document.head.appendChild(st);
+    var sz = document.createElement('div');
+    sz.style.cssText = 'position:fixed;left:0;right:0;top:0;height:22px;overflow:hidden;z-index:2147483640;pointer-events:none;background:linear-gradient(90deg,#4f46e5,#ff7d1f);color:#fff;font:800 12px system-ui,sans-serif;line-height:22px;white-space:nowrap;';
+    var ic = document.createElement('div'); ic.textContent = SERIT.join('     •     ') + '     •     ' + SERIT.join('     •     ');
+    ic.style.cssText = 'display:inline-block;animation:nkKay 70s linear infinite;'; sz.appendChild(ic); document.body.appendChild(sz);
+    function kampanya() {
+      var k = r(KAMP), sure = 12;
+      var el = document.createElement('div');
+      el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:2147483641;border-radius:22px;padding:16px 18px;' +
+        'background:linear-gradient(135deg,#4f46e5,#ff7d1f);color:#fff;font-family:system-ui,sans-serif;box-shadow:0 12px 34px rgba(0,0,0,.4);animation:nkPop .4s ease;';
+      el.innerHTML = '<div style="font:900 36px Impact,Arial Black,sans-serif;line-height:1">' + k[0] + '</div><div style="font-size:13px;font-weight:700;margin-top:4px;opacity:.95">' + k[1] + '</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><button class="nk-al" style="background:#fff;color:#4f46e5;border:0;border-radius:12px;padding:9px 16px;font-weight:900;font-size:13px">' + k[2] + '</button>' +
+        '<span class="nk-sy" style="font-size:12px;font-weight:800;opacity:.95"></span><button class="nk-x" style="margin-left:auto;background:rgba(0,0,0,.25);color:#fff;border:0;border-radius:50%;width:28px;height:28px;font-weight:900">✕</button></div>';
+      document.body.appendChild(el);
+      var sy = el.querySelector('.nk-sy');
+      function yaz() { sy.textContent = '⏱ Kalan süre: 00:' + (sure < 10 ? '0' : '') + sure; }
+      yaz();
+      var iv = setInterval(function () { sure--; if (sure < 0) { kapat(); return; } yaz(); }, 1000);
+      function kapat() { clearInterval(iv); el.remove(); }
+      el.querySelector('.nk-x').onclick = kapat;
+      el.querySelector('.nk-al').onclick = function () { kapat(); if (window.__nkNotif) window.__nkNotif('Salam FC Mağaza 🛍️', 'Sepete eklendi: 1 adet kılıç, 1 adet file. Ödeme: sadece çay.'); };
+    }
+    (function planla() { setTimeout(function () { kampanya(); planla(); }, 25000 + Math.random() * 35000); })();
+    setTimeout(kampanya, 9000);
+  }
+  if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
 })();

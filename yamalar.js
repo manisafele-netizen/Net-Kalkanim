@@ -149,3 +149,43 @@
   }
   if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
 })();
+
+/* SALAM FC PEŞİNİ BIRAKMAZ: parmağı / imleci üç tane SALAM FC rozeti gecikmeli takip eder. ?normal ile kapanır. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) return;
+  var tx = innerWidth / 2, ty = innerHeight / 2;
+  var rozetler = [];
+  var HIZ = [0.14, 0.085, 0.05];
+  function kur() {
+    HIZ.forEach(function (h, i) {
+      var d = document.createElement('div');
+      d.className = 'salam-fc-takip';
+      d.textContent = 'SALAM FC';
+      var boy = 17 - i * 2;
+      d.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483645;pointer-events:none;white-space:nowrap;' +
+        'font:900 ' + boy + 'px Impact,"Arial Black",sans-serif;letter-spacing:1px;color:#fff;padding:5px 11px;border-radius:999px;' +
+        'background:linear-gradient(90deg,#5a50d4,#ff7d1f);box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:' + (1 - i * 0.18) + ';will-change:transform;';
+      document.body.appendChild(d);
+      rozetler.push({ el: d, x: tx, y: ty, h: h, i: i });
+    });
+  }
+  function dongu(t) {
+    rozetler.forEach(function (r) {
+      r.x += (tx + 14 - r.x) * r.h; r.y += (ty + 22 + r.i * 8 - r.y) * r.h;
+      var sal = Math.sin(t / 260 + r.i) * 4;
+      r.el.style.transform = 'translate3d(' + (r.x | 0) + 'px,' + ((r.y + sal) | 0) + 'px,0) rotate(' + (Math.sin(t / 400 + r.i) * 6).toFixed(1) + 'deg)';
+    });
+    requestAnimationFrame(dongu);
+  }
+  function basla() {
+    kur();
+    function hareket(e) { tx = e.clientX; ty = e.clientY; }
+    addEventListener('pointermove', hareket, true);
+    addEventListener('pointerdown', hareket, true);
+    addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) { tx = t.clientX; ty = t.clientY; } }, { passive: true, capture: true });
+    setInterval(function () { rozetler.forEach(function (r) { if (!r.el.isConnected) document.body.appendChild(r.el); }); }, 1500);
+    requestAnimationFrame(dongu);
+  }
+  if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+})();

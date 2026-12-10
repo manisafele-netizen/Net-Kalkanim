@@ -70,16 +70,20 @@
   var SACMA = ['Yarım Elma', 'Bakkal Amca', 'Çay Demle', 'Mantı Modu', 'Simit Hesapla', 'Cacık Ayarları', 'Sus Pus', 'Hocam Ben Anlamadım',
     'Kuru Fasulye', 'Patates Tarlası', 'Terlik Fırlat', 'Ceviz Kabuğu', 'Hacı Abi', 'Poğaça Zamanı', 'Ağlama Duvarı', 'Kedi Videosu',
     'Salam FC Büyük Takım', 'Dolmuş Durağı', 'Komşu Teyze', 'Çorba İç', 'Gizli Menü', 'Sınav Yok Yaşa', 'Bi Dakika Bi Dakika', 'Hayırlı Olsun'];
-  var OZEL = { 'Ayarlar': 'Çay Ocağı', 'Kaydet': 'Tamam Abi', 'İptal': 'Vazgeçtim Valla', 'Sil': 'Yok Et Gitsin', 'Ekle': 'Hop Buraya',
-    'Arşiv': 'Bodrum Kat', 'Günlük Tekrar': 'Günlük Mantı', 'Profil': 'Kimlik Çıkar', 'Geri': 'Ters Dön', 'Tamam': 'Oldu Mu Şimdi' };
+  var OZEL = {"TYT": "TYT (Tam Yorgun Talebe)", "AYT": "AYT (Artık Yeter Tamam)", "Vazgeç": "Vazgeçme Kardeşim, Ağlarım", "Kaydır": "Kaydır Abi Kaydır", "Kapat": "Kapıyı Kapat", "Net Kılıcım": "Net Kılıcım (Salam FC Sponsorlu)", "Giriş Yap": "Kapıyı Çal", "Sarı Kutu": "Sarı Çizmeli Kutu", "Yeşil Kutu": "Kurbağa Kutusu", "Kırmızı Kutu": "Kırmızı Pazartesi Kutusu", "Soru": "Kırk Soru", "Not": "Not Defterim Yandı", "Göz At": "Dikizle", "Zor": "Zorbalık", "Orta": "Ortalama Abi", "Kolay": "Su Gibi Kolay (Yalan)", "Çok Kolay": "Çocuk Oyuncağı Bile Değil", "Ders Seç": "Hangi Zehri Seçersin", "Görsel yükle": "Resim Fırlat", "Kırpmayı Onayla": "Makas Onayı", "Doğru Cevap": "Muhtemelen Doğru", "Sorularım": "Karabasanlarım", "Notlarım": "Gizli Günlüğüm", "Temizle": "Sihirli Silgi", "İptal": "Boşver Valla", "Devam Et": "Yürü Ya Kulum", "Sayısal": "Sayı Sayar", "Eşit Ağırlık": "Dengeli Beslenme", "Sözel": "Lafazan", "Dil": "Dil Döktür", "Önceki Müfredat": "Eski Ders Kitabı Nostaljisi", "+ Yeni": "+ Taze", "Net Kılıcım'a Hoş Geldin": "Net Kılıcım'a Hoş Geldin Aslanım", "Şifrem Var": "Şifre Var Abi Var", "Ücretsiz Dene": "Bedavacı Girişi", "Tümü": "Hepsi Birden", "Bugün halletmen gerekenler": "Bugün Ağlaman Gerekenler", "Bekleyen": "Bekleyen (Ağlayan)", "Soruları Başlat": "Savaşı Başlat", "Notları Başlat": "Kıyameti Başlat", "Ara sıra bakabilirsin": "Hiç Bakmasan Da Olur", "Ustalık, ayda bir göz at": "Usta Gibi Unut, Ayda Bir Hatırla", "Soru Ekle": "Dert Ekle", "Not Ekle": "Not Uydur", "Konu Seç": "Konu Komşu Seç", "Önce Ders Seç": "Önce Bir Karar Ver", "Ön Yüz / Soru": "Ön Yüz / Dert", "Çözüm / Not": "Çözüm / Hayal", "Soruyu Kaydet": "Derdi Sakla", "Karanlık Mod": "Vampir Modu", "Titreşimli Geri Bildirim": "Telefon Titreyip Ağlasın", "Ses Efektleri": "Gürültü Patırtı", "Alan:": "Mevki:", "Müfredat:": "Eziyet Listesi:", "Uygulama Rehberi": "Kılıç Kullanma Kılavuzu", "Tekrar Gör": "Bir Daha Çek", "Depolama": "Kiler", "Yedekleme": "Bulut Kileri", "Notu Göster": "Sırrı Ortaya Çıkar", "Doğru cevabı göster": "Cevabı Fısılda", "İlet": "Güvercin Gönder", "Önceki": "Geri Geri", "Sonraki": "İleri İleri", "Kamp Ayarı": "Bootcamp Zorbalığı", "Başlat": "Ateşle", "Cevabı Gör": "Perdeyi Aç", "Anladım, Geç": "Anlamadım Ama Geç", "Alanını Değiştir": "Mevki Değiştir", "Müfredatını Değiştir": "Eziyetini Değiştir", "Ana Ekrana Ekle": "Ana Ekrana Çivile", "Yeni Deneme": "Yeni Felaket", "+ Yeni Deneme": "+ Yeni Felaket", "Toplam Net": "Toplam File", "Kaydet": "Mühürle", "Tamam": "Mutabıkız", "Tam Sürüme Geç": "Premium Kılıç Al", "1 Gün Sonra": "Yarın Unutursun", "1 Hafta Sonra": "Haftaya Başka Dert", "1 Ay Sonra": "Ay Sonu Tufanı", "Rastgele Kamp": "Rastgele Zorbalık", "Hocaya Sorulacaklar": "Hocaya Sorulmayacaklar", "Bulut Yedek": "Bulut Cebi", "Günlük Hatırlatma": "Günlük Sızlanma", "Günlük seri": "Günlük Kılıç Darbesi", "Soru çöz": "Kılıçla Soru Çöz", "Not tekrarla": "Not Karala", "Deneme analizi": "Deneme Otopsisi", "Günlük hedef": "Günlük Hayal", "Bu ders için henüz veri yok.": "Burada Hiç Kimse Yok.", "Düzenle": "Makyaj Yap", "Denemeyi Sil": "Denemeyi Yok Say", "Deneme adı": "Felaketin Adı", "Tarih": "Fatih Sultan Tarih", "Ders": "Zulüm", "Doğru": "Şans Eseri", "Yanlış": "Kader", "Net": "File", "Ayarlar": "Çay Ocağı", "Arşiv": "Bodrum Kat", "Günlük Tekrar": "Günlük Mantı", "Profil": "Kimlik Çıkar", "Geri": "Ters Dön", "Sil": "Yok Et Gitsin", "Ekle": "Hop Buraya"};
+  var OZEL_N = {}; Object.keys(OZEL).forEach(function (k) { OZEL_N[k.toLocaleLowerCase('tr-TR')] = OZEL[k]; });
   var SEL = 'button,h1,h2,h3,h4,label,th,option,summary,[role=tab],nav *,a';
   var SKIP = 'textarea,input,[contenteditable],.katex,#salam-fc-katman,script,style,.cropper-container';
   function hash(s) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return Math.abs(x); }
-  function sacma(k) { return OZEL[k] || SACMA[hash(k) % SACMA.length]; }
+  function sacma(k) {
+    var r = OZEL_N[k.toLocaleLowerCase('tr-TR')];
+    if (r) return (k === k.toLocaleUpperCase('tr-TR') && k !== k.toLocaleLowerCase('tr-TR')) ? r.toLocaleUpperCase('tr-TR') : r;
+    return SACMA[hash(k) % SACMA.length];
+  }
   function fixText(n) {
     if (n.__troll === n.nodeValue) return;
     var k = n.nodeValue.trim();
-    if (k.length < 2 || k.length > 30 || /^[\d\s\W]+$/.test(k) || /salam|fc/i.test(k)) return;
+    if (k.length < 2 || k.length > 40 || /^[\d\s\W]+$/.test(k) || /salam|fc/i.test(k)) return;
     n.nodeValue = n.nodeValue.replace(k, sacma(k));
     n.__troll = n.nodeValue;
   }
@@ -101,6 +105,47 @@
   function basla() {
     run();
     new MutationObserver(planla).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+})();
+
+/* EK TROLLER: başlık, emoji yağmuru, rastgele duyurular, dokununca SALAM FC. ?normal ile kapanır. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) return;
+  function basla() {
+    try { setInterval(function () { document.title = 'Net Kılıcım 🗡️ Salam FC Resmi Sponsoru'; }, 2000); } catch (e) {}
+    var st = document.createElement('style');
+    st.textContent = '@keyframes nkYag{from{transform:translateY(-12vh) rotate(0)}to{transform:translateY(112vh) rotate(360deg)}}' +
+      '@keyframes nkYuk{from{opacity:1;transform:translate(-50%,0) scale(.6)}to{opacity:0;transform:translate(-50%,-90px) scale(1.4)}}';
+    document.head.appendChild(st);
+    var yag = document.createElement('div');
+    yag.style.cssText = 'position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;';
+    ['🗡️', '🥅', '🍞', '🧿', '🐔', '⚽', '🥒', '🗡️', '🥅', '🍞'].forEach(function (e, i) {
+      var d = document.createElement('div'); d.textContent = e;
+      d.style.cssText = 'position:absolute;top:0;left:' + (5 + i * 9.5) + 'vw;font-size:' + (22 + (i % 3) * 8) + 'px;opacity:.55;animation:nkYag ' + (9 + (i * 1.7) % 8) + 's linear ' + (-i * 2) + 's infinite;';
+      yag.appendChild(d);
+    });
+    document.body.appendChild(yag);
+    var MSG = ['Hocam sınav kaç saat sürüyor? 😳', 'Salam FC bugün maç yaptı, sen soru çözmedin 😤', 'Kılıcını çek, soruyu doğra ⚔️', 'Bu soruyu kimse çözemedi, sen de çözemezsin 😌',
+      'Duyuru: Yarın sınav yok, yanlışlıkla yazdık', 'Net sayın: file kopmuş, kılıç içinde 🗡️', 'Bir çay koy, sonra düşünürüz ☕', 'Annen aradı: "Ders çalış" dedi 📞'];
+    function duyur() {
+      var t = document.createElement('div'); t.textContent = MSG[Math.floor(Math.random() * MSG.length)];
+      t.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483646;pointer-events:none;max-width:86vw;text-align:center;' +
+        'background:#4f46e5;color:#fff;font:700 14px system-ui,sans-serif;padding:10px 16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:opacity .5s;';
+      document.body.appendChild(t);
+      setTimeout(function () { t.style.opacity = '0'; }, 3500);
+      setTimeout(function () { t.remove(); }, 4100);
+      setTimeout(duyur, 40000 + Math.random() * 50000);
+    }
+    setTimeout(duyur, 12000);
+    document.addEventListener('pointerdown', function (ev) {
+      if (Math.random() > 0.2) return;
+      var p = document.createElement('div'); p.textContent = 'SALAM FC!';
+      p.style.cssText = 'position:fixed;left:' + ev.clientX + 'px;top:' + ev.clientY + 'px;z-index:2147483646;pointer-events:none;font:900 26px Impact,Arial Black,sans-serif;' +
+        'color:#ff7d1f;-webkit-text-stroke:1px #4f46e5;animation:nkYuk .9s ease-out forwards;';
+      document.body.appendChild(p); setTimeout(function () { p.remove(); }, 1000);
+    }, true);
   }
   if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
 })();

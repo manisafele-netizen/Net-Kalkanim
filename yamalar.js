@@ -416,3 +416,69 @@
   }
   if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
 })();
+
+/* TROLL V6: başarımlar, dönen butonlar, harf karıştıran başlıklar, üçlü dokunuşta yağmur, sahte reklam/mesaj, yamuk kartlar, kılıç sesi. ?normal ile kapanır. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) return;
+  function r(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function basla() {
+    var st = document.createElement('style');
+    st.textContent = '@keyframes nkSpin{to{transform:rotate(360deg) scale(1.15)}}.nk-spin{animation:nkSpin .6s ease !important}' +
+      '.nk-box:nth-child(odd){transform:rotate(-.7deg)}.nk-box:nth-child(even){transform:rotate(.7deg)}' +
+      '@keyframes nkYagB{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(112vh) rotate(540deg)}}';
+    document.head.appendChild(st);
+    function bildir(t, renk, alt) {
+      var d = document.createElement('div'); d.textContent = t;
+      d.style.cssText = 'position:fixed;left:50%;' + (alt ? 'bottom:150px;' : 'top:56px;') + 'transform:translateX(-50%);z-index:2147483646;pointer-events:none;max-width:88vw;text-align:center;' +
+        'background:' + renk + ';color:#fff;font:800 13px system-ui,sans-serif;padding:10px 15px;border-radius:13px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:opacity .5s;';
+      document.body.appendChild(d); setTimeout(function () { d.style.opacity = '0'; }, 3400); setTimeout(function () { d.remove(); }, 4000);
+    }
+    // başarımlar (zamana göre)
+    [[60, '🏆 Başarım: 1 dakika dayandın!'], [180, '🏆 Başarım: 3 dakikadır buradasın, Salam FC gururlu'], [420, '🏆 Başarım: Hiç soru çözmeden 7 dakika!'],
+     [900, '🏆 Başarım: 15 dakika! Kılıcın kınına sığmıyor']].forEach(function (b) { setTimeout(function () { bildir(b[1], '#16a34a'); }, b[0] * 1000); });
+    // sahte reklam + sahte mesajlar
+    var REK = ['📢 Reklam: Salam FC forması %50 indirimde', '📢 Reklam: Filesiz balıkçı olmaz', '📢 Reklam: Kılıç bileme kursu, ilk ders bedava', '📢 Reklam: Çay, ama kılıçla demlenmiş'];
+    var MES = ['💬 Arkadaşın: Salam FC maçı var gel', '💬 Hoca: Bu soruyu kim çözdü? Kimse', '💬 Annen: Yemek hazır, kılıcı bırak', '💬 Salam FC: Seni özledik'];
+    (function d() { setTimeout(function () { bildir(r(REK), '#7c3aed', true); d(); }, 55000 + Math.random() * 60000); })();
+    (function m() { setTimeout(function () { bildir(r(MES), '#0ea5e9'); m(); }, 70000 + Math.random() * 70000); })();
+    // butona basınca bazen döner
+    document.addEventListener('pointerdown', function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest('button'); if (!b || Math.random() > 0.2) return;
+      b.classList.add('nk-spin'); setTimeout(function () { b.classList.remove('nk-spin'); }, 650);
+    }, true);
+    // başlıklar ara sıra harf karıştırır
+    setInterval(function () {
+      var hs = document.querySelectorAll('h1,h2,h3'); if (!hs.length) return;
+      var h = hs[Math.floor(Math.random() * hs.length)];
+      var tn = null; for (var c = h.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim().length > 3) { tn = c; break; }
+      if (!tn) return; var orijinal = tn.nodeValue, ch = orijinal.split('');
+      for (var i = ch.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = ch[i]; ch[i] = ch[j]; ch[j] = t; }
+      tn.nodeValue = ch.join(''); setTimeout(function () { if (tn.nodeValue === ch.join('')) tn.nodeValue = orijinal; }, 700);
+    }, 11000);
+    // üçlü dokunuş: emoji yağmuru
+    var tap = [];
+    document.addEventListener('pointerdown', function () {
+      var n = Date.now(); tap = tap.filter(function (t) { return n - t < 800; }); tap.push(n); if (tap.length < 3) return; tap = [];
+      var E = ['🗡️', '🥅', '⚽', '🍞', '🧿', '🐔', '⚔️'];
+      for (var i = 0; i < 36; i++) {
+        var e = document.createElement('div'); e.textContent = r(E);
+        e.style.cssText = 'position:fixed;top:0;left:' + Math.random() * 96 + 'vw;font-size:' + (20 + Math.random() * 26) + 'px;z-index:2147483646;pointer-events:none;animation:nkYagB ' + (2 + Math.random() * 2) + 's linear ' + Math.random() + 's forwards;';
+        document.body.appendChild(e); (function (x) { setTimeout(function () { x.remove(); }, 5200); })(e);
+      }
+      bildir('⚔️ SALAM FC YAĞMURU ⚔️', '#ef4444');
+    }, true);
+    // kılıç sesi (swoosh)
+    document.addEventListener('pointerdown', function () {
+      if (Math.random() > 0.12) return;
+      try {
+        var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+        var ctx = new A(), o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(900, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 0.22);
+        g.gain.setValueAtTime(0.08, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.26); setTimeout(function () { ctx.close(); }, 500);
+      } catch (e) {}
+    }, true);
+  }
+  if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+})();

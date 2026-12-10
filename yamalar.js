@@ -35,3 +35,29 @@
   var tries = 0;
   (function wait() { if (run()) return; if (++tries < 60) setTimeout(wait, 500); })();
 })();
+
+/* SALAM FC - arkaplan filigranı (tıklamayı engellemez, tüm ekranlarda görünür) */
+(function () {
+  'use strict';
+  function ekle() {
+    if (document.getElementById('salam-fc-katman')) return;
+    try {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Bungee+Shade&display=swap';
+      document.head.appendChild(l);
+    } catch (e) {}
+    var k = document.createElement('div');
+    k.id = 'salam-fc-katman';
+    k.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;align-items:center;';
+    for (var i = 0; i < 4; i++) {
+      var m = document.createElement('div');
+      m.textContent = 'SALAM FC';
+      m.style.cssText = 'font-family:"Bungee Shade",Impact,"Arial Black",sans-serif;font-size:22vw;line-height:1;white-space:nowrap;' +
+        'color:rgba(220,30,60,.16);text-shadow:0 0 18px rgba(255,200,0,.18);transform:rotate(-12deg);user-select:none;';
+      k.appendChild(m);
+    }
+    document.body.appendChild(k);
+  }
+  if (document.body) ekle(); else document.addEventListener('DOMContentLoaded', ekle);
+})();

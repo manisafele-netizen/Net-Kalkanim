@@ -75,17 +75,52 @@
   var SEL = 'button,h1,h2,h3,h4,label,th,option,summary,[role=tab],nav *,a';
   var SKIP = 'textarea,input,[contenteditable],.katex,#salam-fc-katman,script,style,.cropper-container';
   function hash(s) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return Math.abs(x); }
+  var ALT = {
+    'ayarlar': ['Çay Ocağı', 'Tamirhane', 'Salam FC Karargâhı', 'Düğmelerin Düğümü'],
+    'arşiv': ['Bodrum Kat', 'Tozlu Raflar', 'Müze-i Dert', 'Eski Defterler Mezarlığı'],
+    'günlük tekrar': ['Günlük Mantı', 'Günlük Kılıç Talimi', 'Sabah Cezası', 'Bugünün Felaketleri'],
+    'soru': ['Kırk Soru', 'Bela', 'Sınav Ejderhası', 'Soru Mu Bu Şimdi'],
+    'not': ['Not Defterim Yandı', 'Kıymetli Not', 'Kağıt Parçası', 'Bunu Yazmışım Demek'],
+    'kaydet': ['Mühürle', 'Cebe At', 'Kılıçla Mühürle', 'Tamamdır Şef'],
+    'iptal': ['Boşver Valla', 'Vazgeçtim Ya', 'Geri Dön Kahraman', 'Yok Canım'],
+    'sil': ['Yok Et Gitsin', 'Kılıçla Doğra', 'Salam FC Silsin', 'Ortadan Kaldır'],
+    'ekle': ['Hop Buraya', 'Sepete At', 'Fileye Takıl', 'Ekle Gitsin'],
+    'geri': ['Ters Dön', 'Moon Walk', 'Geri Geri Gel', 'Dönüş Biletsiz'],
+    'tamam': ['Mutabıkız', 'Olur Abi', 'Peki Hocam', 'Çok Doğru'],
+    'başlat': ['Ateşle', 'Kılıcı Çek', 'Hadi Bakalım', 'Pistten Kalk'],
+    'net': ['File', 'Ağ', 'Kılıç Payı', 'Neti Yedik'],
+    'profil': ['Kimlik Çıkar', 'Ben Kimim', 'Kahraman Künyesi', 'Vesikalık'],
+    'ders': ['Zulüm', 'Eziyet', 'Dersaneden Kaçış', 'Ders Mi O'],
+    'doğru': ['Şans Eseri', 'Hesaplı Tesadüf', 'Gözüm Bağlı Bildim', 'Doğru Yani'],
+    'yanlış': ['Kader', 'Olsun Be', 'Bi Dahakine', 'Kılıç Yarası'],
+    'düzenle': ['Makyaj Yap', 'Boya Badana', 'Kılıçla Düzelt', 'Tadilat'],
+    'tarih': ['Fatih Sultan Tarih', 'Takvim Yaprağı', 'Zaman Makinesi', 'Dün Gibi Hatırlıyorum'],
+    'yedekleme': ['Bulut Kileri', 'Sigorta Poliçesi', 'Yedek Kılıç', 'Kış Hazırlığı'],
+    'karanlık mod': ['Vampir Modu', 'Gece Baykuşu', 'Elektrik Kesintisi', 'Karanlık Taraf']
+  };
+  var DEKOR = ['', '', '', ' 🗡️', ' 🥅', ' (Salam FC onaylı)', ' ✨', ' — kılıçla', ' (şaka değil)', ' 🍞'];
   function sacma(k) {
-    var r = OZEL_N[k.toLocaleLowerCase('tr-TR')];
-    if (r) return (k === k.toLocaleUpperCase('tr-TR') && k !== k.toLocaleLowerCase('tr-TR')) ? r.toLocaleUpperCase('tr-TR') : r;
-    return SACMA[hash(k) % SACMA.length];
+    var low = k.toLocaleLowerCase('tr-TR');
+    var r = ALT[low] ? ALT[low][Math.floor(Math.random() * ALT[low].length)]
+      : (OZEL_N[low] ? OZEL_N[low] + DEKOR[Math.floor(Math.random() * DEKOR.length)] : SACMA[Math.floor(Math.random() * SACMA.length)]);
+    return (k === k.toLocaleUpperCase('tr-TR') && k !== k.toLocaleLowerCase('tr-TR')) ? r.toLocaleUpperCase('tr-TR') : r;
   }
+  var IZLENEN = [];
+  setInterval(function () {
+    IZLENEN = IZLENEN.filter(function (n) { return n.isConnected; });
+    IZLENEN.forEach(function (n) {
+      if (n.nodeValue !== n.__troll || Math.random() > 0.5) return;
+      n.nodeValue = n.__lt[0] + sacma(n.__k) + n.__lt[1]; n.__troll = n.nodeValue;
+    });
+  }, 9000);
   function fixText(n) {
     if (n.__troll === n.nodeValue) return;
     var k = n.nodeValue.trim();
     if (k.length < 2 || k.length > 40 || /^[\d\s\W]+$/.test(k) || /salam|fc/i.test(k)) return;
-    n.nodeValue = n.nodeValue.replace(k, sacma(k));
-    n.__troll = n.nodeValue;
+    var i0 = n.nodeValue.indexOf(k);
+    n.__k = k; n.__lt = [n.nodeValue.slice(0, i0), n.nodeValue.slice(i0 + k.length)];
+    n.nodeValue = n.__lt[0] + sacma(k) + n.__lt[1];
+    n.__troll = n.nodeValue; IZLENEN.push(n);
   }
   function fixEl(el) {
     try {
@@ -186,6 +221,51 @@
     addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) { tx = t.clientX; ty = t.clientY; } }, { passive: true, capture: true });
     setInterval(function () { rozetler.forEach(function (r) { if (!r.el.isConnected) document.body.appendChild(r.el); }); }, 1500);
     requestAnimationFrame(dongu);
+  }
+  if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+})();
+
+/* DEĞİŞKEN SLOGANLAR + EK TROLLER: rozetler ve filigran sürekli farklı laf eder, ara sıra disko, sahte uyarılar. ?normal ile kapanır. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) return;
+  var SLOGAN = ['SALAM FC PEŞİNİ BIRAKMAZ', 'SALAM FC SENİ GÖRÜYOR 👀', 'SALAM FC KAÇIŞ YOK', 'SALAM FC ARKANDA', 'SALAM FC SINAVI GEÇTİ, SEN?',
+    'SALAM FC HER YERDE', 'SALAM FC SENİ ÇALIŞTIRIR', 'SALAM FC SADECE BAKIYOR', 'SALAM FC KILIÇ KUŞANDI', 'SALAM FC: "BİR SORU DAHA"'];
+  var ALT2 = ['PEŞİNDE', 'İZLİYOR', 'ARKANDA', 'KAÇMA', 'HER YERDE', 'FC'];
+  function rastgele(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function basla() {
+    setInterval(function () {
+      document.querySelectorAll('.salam-fc-takip').forEach(function (e) { e.textContent = rastgele(SLOGAN); });
+      var k = document.getElementById('salam-fc-katman');
+      if (k && k.children[1]) {
+        var t = rastgele(ALT2); k.children[1].textContent = t;
+        k.children[1].style.fontSize = t.length > 3 ? 'min(10vw,12vh)' : 'min(18vw,20vh)';
+      }
+    }, 2600);
+    var banner = ['⚠️ Salam FC şu an arkanda', '🗡️ Kılıç %3 keskinleşti', '🥅 Filen yenilendi', '📣 Duyuru: Salam FC seni takip etmeye başladı',
+      '🍞 Taze simit geldi, çalışmaya devam', '🔔 Salam FC bildirimini açtı: sınav yaklaşıyor'];
+    function uyari() {
+      var t = document.createElement('div'); t.textContent = rastgele(banner);
+      t.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483646;pointer-events:none;max-width:88vw;text-align:center;' +
+        'background:#ff7d1f;color:#fff;font:800 13px system-ui,sans-serif;padding:9px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:opacity .5s;';
+      document.body.appendChild(t);
+      setTimeout(function () { t.style.opacity = '0'; }, 3200);
+      setTimeout(function () { t.remove(); }, 3800);
+      setTimeout(uyari, 30000 + Math.random() * 60000);
+    }
+    setTimeout(uyari, 20000);
+    function disko() {
+      var h = document.documentElement; h.style.transition = 'filter .4s'; h.style.filter = 'hue-rotate(' + Math.floor(60 + Math.random() * 240) + 'deg) saturate(1.4)';
+      setTimeout(function () { h.style.filter = ''; }, 2500 + Math.random() * 2000);
+      setTimeout(disko, 90000 + Math.random() * 120000);
+    }
+    setTimeout(disko, 45000);
+    document.addEventListener('pointerdown', function (ev) {
+      var e = document.createElement('div'); e.textContent = rastgele(['🗡️', '⚔️', '💥', '🥅', '⚽']);
+      e.style.cssText = 'position:fixed;left:' + (ev.clientX - 14) + 'px;top:' + (ev.clientY - 14) + 'px;z-index:2147483646;pointer-events:none;font-size:28px;' +
+        'animation:nkYuk .7s ease-out forwards;';
+      document.body.appendChild(e); setTimeout(function () { e.remove(); }, 800);
+    }, true);
   }
   if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
 })();

@@ -72,7 +72,7 @@
     'Salam FC Büyük Takım', 'Dolmuş Durağı', 'Komşu Teyze', 'Çorba İç', 'Gizli Menü', 'Sınav Yok Yaşa', 'Bi Dakika Bi Dakika', 'Hayırlı Olsun'];
   var OZEL = {"TYT": "TYT (Tam Yorgun Talebe)", "AYT": "AYT (Artık Yeter Tamam)", "Vazgeç": "Vazgeçme Kardeşim, Ağlarım", "Kaydır": "Kaydır Abi Kaydır", "Kapat": "Kapıyı Kapat", "Net Kılıcım": "Net Kılıcım (Salam FC Sponsorlu)", "Giriş Yap": "Kapıyı Çal", "Sarı Kutu": "Sarı Çizmeli Kutu", "Yeşil Kutu": "Kurbağa Kutusu", "Kırmızı Kutu": "Kırmızı Pazartesi Kutusu", "Soru": "Kırk Soru", "Not": "Not Defterim Yandı", "Göz At": "Dikizle", "Zor": "Zorbalık", "Orta": "Ortalama Abi", "Kolay": "Su Gibi Kolay (Yalan)", "Çok Kolay": "Çocuk Oyuncağı Bile Değil", "Ders Seç": "Hangi Zehri Seçersin", "Görsel yükle": "Resim Fırlat", "Kırpmayı Onayla": "Makas Onayı", "Doğru Cevap": "Muhtemelen Doğru", "Sorularım": "Karabasanlarım", "Notlarım": "Gizli Günlüğüm", "Temizle": "Sihirli Silgi", "İptal": "Boşver Valla", "Devam Et": "Yürü Ya Kulum", "Sayısal": "Sayı Sayar", "Eşit Ağırlık": "Dengeli Beslenme", "Sözel": "Lafazan", "Dil": "Dil Döktür", "Önceki Müfredat": "Eski Ders Kitabı Nostaljisi", "+ Yeni": "+ Taze", "Net Kılıcım'a Hoş Geldin": "Net Kılıcım'a Hoş Geldin Aslanım", "Şifrem Var": "Şifre Var Abi Var", "Ücretsiz Dene": "Bedavacı Girişi", "Tümü": "Hepsi Birden", "Bugün halletmen gerekenler": "Bugün Ağlaman Gerekenler", "Bekleyen": "Bekleyen (Ağlayan)", "Soruları Başlat": "Savaşı Başlat", "Notları Başlat": "Kıyameti Başlat", "Ara sıra bakabilirsin": "Hiç Bakmasan Da Olur", "Ustalık, ayda bir göz at": "Usta Gibi Unut, Ayda Bir Hatırla", "Soru Ekle": "Dert Ekle", "Not Ekle": "Not Uydur", "Konu Seç": "Konu Komşu Seç", "Önce Ders Seç": "Önce Bir Karar Ver", "Ön Yüz / Soru": "Ön Yüz / Dert", "Çözüm / Not": "Çözüm / Hayal", "Soruyu Kaydet": "Derdi Sakla", "Karanlık Mod": "Vampir Modu", "Titreşimli Geri Bildirim": "Telefon Titreyip Ağlasın", "Ses Efektleri": "Gürültü Patırtı", "Alan:": "Mevki:", "Müfredat:": "Eziyet Listesi:", "Uygulama Rehberi": "Kılıç Kullanma Kılavuzu", "Tekrar Gör": "Bir Daha Çek", "Depolama": "Kiler", "Yedekleme": "Bulut Kileri", "Notu Göster": "Sırrı Ortaya Çıkar", "Doğru cevabı göster": "Cevabı Fısılda", "İlet": "Güvercin Gönder", "Önceki": "Geri Geri", "Sonraki": "İleri İleri", "Kamp Ayarı": "Bootcamp Zorbalığı", "Başlat": "Ateşle", "Cevabı Gör": "Perdeyi Aç", "Anladım, Geç": "Anlamadım Ama Geç", "Alanını Değiştir": "Mevki Değiştir", "Müfredatını Değiştir": "Eziyetini Değiştir", "Ana Ekrana Ekle": "Ana Ekrana Çivile", "Yeni Deneme": "Yeni Felaket", "+ Yeni Deneme": "+ Yeni Felaket", "Toplam Net": "Toplam File", "Kaydet": "Mühürle", "Tamam": "Mutabıkız", "Tam Sürüme Geç": "Premium Kılıç Al", "1 Gün Sonra": "Yarın Unutursun", "1 Hafta Sonra": "Haftaya Başka Dert", "1 Ay Sonra": "Ay Sonu Tufanı", "Rastgele Kamp": "Rastgele Zorbalık", "Hocaya Sorulacaklar": "Hocaya Sorulmayacaklar", "Bulut Yedek": "Bulut Cebi", "Günlük Hatırlatma": "Günlük Sızlanma", "Günlük seri": "Günlük Kılıç Darbesi", "Soru çöz": "Kılıçla Soru Çöz", "Not tekrarla": "Not Karala", "Deneme analizi": "Deneme Otopsisi", "Günlük hedef": "Günlük Hayal", "Bu ders için henüz veri yok.": "Burada Hiç Kimse Yok.", "Düzenle": "Makyaj Yap", "Denemeyi Sil": "Denemeyi Yok Say", "Deneme adı": "Felaketin Adı", "Tarih": "Fatih Sultan Tarih", "Ders": "Zulüm", "Doğru": "Şans Eseri", "Yanlış": "Kader", "Net": "File", "Ayarlar": "Çay Ocağı", "Arşiv": "Bodrum Kat", "Günlük Tekrar": "Günlük Mantı", "Profil": "Kimlik Çıkar", "Geri": "Ters Dön", "Sil": "Yok Et Gitsin", "Ekle": "Hop Buraya"};
   var OZEL_N = {}; Object.keys(OZEL).forEach(function (k) { OZEL_N[k.toLocaleLowerCase('tr-TR')] = OZEL[k]; });
-  var SEL = 'button,h1,h2,h3,h4,label,th,option,summary,[role=tab],nav *,a';
+  var SEL = 'button,h1,h2,h3,h4,label,th,option,summary,[role=tab],nav *,a,span,div,p,li,small,td';
   var SKIP = 'textarea,input,[contenteditable],.katex,#salam-fc-katman,script,style,.cropper-container';
   function hash(s) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return Math.abs(x); }
   var ALT = {
@@ -124,6 +124,7 @@
   }
   function fixEl(el) {
     try {
+      if (/^(SPAN|DIV|P|LI|SMALL|TD)$/.test(el.tagName) && el.children.length) return;
       if (el.closest(SKIP)) return;
       for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) fixText(c);
       ['title', 'placeholder'].forEach(function (a) {
@@ -267,5 +268,70 @@
       document.body.appendChild(e); setTimeout(function () { e.remove(); }, 800);
     }, true);
   }
+  if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+})();
+
+/* GÜNLÜK SÖZLER + TANITIM METİNLERİ: günlük söz kutusu rastgele absürt sözler söyler, ipucu/rehber/yenilikler yazıları saçmalar. ?normal ile kapanır. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) return;
+  var Q = [
+    ['Soruyu çözemiyorsan soru seni çözer, sen de kılıcı çek.', 'Salam FC Antrenörü'], ['Bir deneme bin nete bedeldir, bin net bir file eder.', 'Filenin Bekçisi'],
+    ['Başarı, sabah erken kalkıp yine uyumaktır.', 'Bakkal Mehmet Amca'], ['Çalışmak güzeldir, çalışmayı düşünmek daha da güzel.', 'Anonim Simitçi'],
+    ['Hedef büyük olsun, simit susamlı olsun.', 'Anonim Simitçi'], ['Kılıcı çekmeden önce kalemi çek.', 'Kılıç Ustası Hasan'],
+    ['Yanlış cevap yoktur, yalnızca alternatif doğru vardır. (Yok aslında.)', 'Hocam'], ['Pes etme, Salam FC de etmedi. Sonra pes etti ama olsun.', 'Salam FC Kaptanı'],
+    ['Net, ağdır; ağa düşen yanlışa yanar.', 'Balıkçı Recep'], ['Bugün çalışmayan yarın da çalışmaz, haftaya bakarız.', 'Kılıç Ustası Hasan'],
+    ['Tekrar, öğrenmenin anasıdır. Babası çay.', 'Bakkal Mehmet Amca'], ['Zorluk yoktur, çözülmemiş soru vardır. Bir de çözülmeyecek soru.', 'Hocam'],
+    ['Bir adım at, iki adım at, üçüncüde pizza ye.', 'Salam FC Antrenörü'], ['Disiplin, alarmı kapatmamaktır. Ben kapattım.', 'Anonim Öğrenci'],
+    ['Başla, bitir, sonra tekrar başla; bu döngüye hayat denir.', 'Kılıç Ustası Hasan'], ['Her soru bir kılıç darbesidir, bazen kendine saplanır.', 'Savaşçı Ayşe'],
+    ['Kitap oku, bilgi kazan, sonra unut, tekrar oku.', 'Salam FC Kütüphanecisi'], ['Sınav kapıda, sen ise kapının önündeki halıda.', 'Komşu Teyze'],
+    ['Başarı bir yolculuktur, otobüs ise genelde kaçar.', 'Dolmuş Şoförü'], ['Azim ve çay; biri biterse diğeri biter.', 'Bakkal Mehmet Amca'],
+    ['Emek vermeden kazanılan net, ağda kalan balık gibidir.', 'Balıkçı Recep'], ['Öğrenmenin yaşı yok, uyku saati var.', 'Anonim Öğrenci'],
+    ['Zihin bir kasa gibidir; ama anahtarı annende.', 'Hocam'], ['Bilim, sabırdır. Sabır da çaydır. Çay bitmiş.', 'Bakkal Mehmet Amca'],
+    ['Hedefe kilitlen, sonra telefona bak, sonra yine hedefe.', 'Salam FC Antrenörü'], ['Çaba göster; gösteremiyorsan en azından poz ver.', 'Fotoğrafçı Kemal'],
+    ['İlerleme küçük adımlarla olur, gerilemek ise tek bir uykuyla.', 'Kılıç Ustası Hasan'], ['Okula giden yol çalışmaktan geçer, çalışmaya giden yol yataktan.', 'Anonim Simitçi'],
+    ['Başarmak için başla, başlamak için dur, durmak için çay iç.', 'Salam FC Kaptanı'], ['Ders çalışırken filenin diğer ucunda biri seni izliyor: Salam FC.', 'Salam FC Resmi Sözcüsü'],
+    ['Bilgi güçtür, kılıç ise daha güçlü, ama sınavda kılıç yasak.', 'Hocam'], ['Kararlı ol; dün kararsızdın, bugün de aynısın, istikrar bu.', 'Anonim Öğrenci']];
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rastgele(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function sozKur() {
+    try {
+      if (typeof MOTIVATION_QUOTES !== 'undefined') {
+        MOTIVATION_QUOTES.splice(0, MOTIVATION_QUOTES.length);
+        Q.forEach(function (q) { MOTIVATION_QUOTES.push({ text: q[0], author: q[1] }); });
+      }
+    } catch (e) {}
+    function yaz() {
+      var el = document.getElementById('motivation-quote-text');
+      if (!el) return;
+      var q = rastgele(Q);
+      el.innerHTML = '"' + esc(q[0]) + '" <span class="text-slate-400 font-normal">— ' + esc(q[1]) + '</span>';
+    }
+    yaz(); setInterval(yaz, 20000);
+  }
+  var UZUN = ['Burası çok önemli, hiçbir şey yapma ama dikkatle bak.', 'Bu bölüm kılıçla çalışır; kılıcın yoksa file de olur.', 'Salam FC bu ekranı çoktan inceledi ve onayladı.',
+    'Tıkladığında bir şey olacak, olmazsa Salam FC sorumlu değildir.', 'Bunu okuyorsan zaten yarısını yaptın, kalan yarısı çay.', 'Bu özellik şu an gizli, görmen bile büyük bir ayrıcalık.',
+    'Dünyanın en gelişmiş net ve kılıç sistemi burada; fiyatı sorma.', 'Eskiden burada başka bir şey yazıyordu ama kılıç kesti.', 'Kılıcı filenin ortasından çekmek ciddi bir yetenek ister, sen de yaparsın.'];
+  var KISA = ['Anladım Ama Anlamadım', 'Hadi Bakalım', 'Çay Geldi', 'Kılıç Vakti', 'Sus Pus', 'Evet Efendim', 'Salam FC Onaylar'];
+  var KAP = '#nk-tip,[id^="nkc-"],[id^="nkonb-"],#onboarding-modal,.nk-wn-t,.nk-wn-p,.nk-wn-tag,.nk-wn-btn';
+  function metinKur() {
+    function isle() {
+      try {
+        document.querySelectorAll(KAP).forEach(function (kap) {
+          var w = document.createTreeWalker(kap, NodeFilter.SHOW_TEXT, null);
+          var n; while ((n = w.nextNode())) {
+            var v = n.nodeValue; if (n.__t2 === v) continue;
+            var k = v.trim(); if (k.length < 2 || /^[\d\s\W]+$/.test(k) || /salam|fc/i.test(k)) continue;
+            n.nodeValue = k.length > 28 ? rastgele(UZUN) : rastgele(KISA); n.__t2 = n.nodeValue;
+          }
+        });
+      } catch (e) {}
+    }
+    var bekle = false;
+    new MutationObserver(function () { if (bekle) return; bekle = true; requestAnimationFrame(function () { bekle = false; isle(); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+    isle();
+  }
+  function basla() { sozKur(); metinKur(); }
   if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
 })();

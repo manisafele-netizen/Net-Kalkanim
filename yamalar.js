@@ -166,12 +166,7 @@
     var MSG = ['Hocam sınav kaç saat sürüyor? 😳', 'Salam FC bugün maç yaptı, sen soru çözmedin 😤', 'Kılıcını çek, soruyu doğra ⚔️', 'Bu soruyu kimse çözemedi, sen de çözemezsin 😌',
       'Duyuru: Yarın sınav yok, yanlışlıkla yazdık', 'Net sayın: file kopmuş, kılıç içinde 🗡️', 'Bir çay koy, sonra düşünürüz ☕', 'Annen aradı: "Ders çalış" dedi 📞'];
     function duyur() {
-      var t = document.createElement('div'); t.textContent = MSG[Math.floor(Math.random() * MSG.length)];
-      t.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483646;pointer-events:none;max-width:86vw;text-align:center;' +
-        'background:#4f46e5;color:#fff;font:700 14px system-ui,sans-serif;padding:10px 16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:opacity .5s;';
-      document.body.appendChild(t);
-      setTimeout(function () { t.style.opacity = '0'; }, 3500);
-      setTimeout(function () { t.remove(); }, 4100);
+      window.__nkNotif(null, MSG[Math.floor(Math.random() * MSG.length)]);
       setTimeout(duyur, 8000 + Math.random() * 10000);
     }
     setTimeout(duyur, 4000);
@@ -246,12 +241,7 @@
     var banner = ['⚠️ Salam FC şu an arkanda', '🗡️ Kılıç %3 keskinleşti', '🥅 Filen yenilendi', '📣 Duyuru: Salam FC seni takip etmeye başladı',
       '🍞 Taze simit geldi, çalışmaya devam', '🔔 Salam FC bildirimini açtı: sınav yaklaşıyor'];
     function uyari() {
-      var t = document.createElement('div'); t.textContent = rastgele(banner);
-      t.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483646;pointer-events:none;max-width:88vw;text-align:center;' +
-        'background:#ff7d1f;color:#fff;font:800 13px system-ui,sans-serif;padding:9px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:opacity .5s;';
-      document.body.appendChild(t);
-      setTimeout(function () { t.style.opacity = '0'; }, 3200);
-      setTimeout(function () { t.remove(); }, 3800);
+      window.__nkNotif(null, rastgele(banner));
       setTimeout(uyari, 9000 + Math.random() * 12000);
     }
     setTimeout(uyari, 8000);
@@ -428,12 +418,7 @@
       '.nk-box:nth-child(odd){transform:rotate(-.7deg)}.nk-box:nth-child(even){transform:rotate(.7deg)}' +
       '@keyframes nkYagB{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(112vh) rotate(540deg)}}';
     document.head.appendChild(st);
-    function bildir(t, renk, alt) {
-      var d = document.createElement('div'); d.textContent = t;
-      d.style.cssText = 'position:fixed;left:50%;' + (alt ? 'bottom:150px;' : 'top:56px;') + 'transform:translateX(-50%);z-index:2147483646;pointer-events:none;max-width:88vw;text-align:center;' +
-        'background:' + renk + ';color:#fff;font:800 13px system-ui,sans-serif;padding:10px 15px;border-radius:13px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:opacity .5s;';
-      document.body.appendChild(d); setTimeout(function () { d.style.opacity = '0'; }, 3400); setTimeout(function () { d.remove(); }, 4000);
-    }
+    function bildir(t, renk, alt) { window.__nkNotif(alt ? 'Reklam' : (renk === '#16a34a' ? 'Başarım' : null), t); }
     // başarımlar (zamana göre)
     [[60, '🏆 Başarım: 1 dakika dayandın!'], [180, '🏆 Başarım: 3 dakikadır buradasın, Salam FC gururlu'], [420, '🏆 Başarım: Hiç soru çözmeden 7 dakika!'],
      [900, '🏆 Başarım: 15 dakika! Kılıcın kınına sığmıyor']].forEach(function (b) { setTimeout(function () { bildir(b[1], '#16a34a'); }, b[0] * 1000); });
@@ -481,4 +466,78 @@
     }, true);
   }
   if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+})();
+
+/* ANDROID BİLDİRİMİ: uygulama içi bildirimler gerçek Android "heads-up" bildirimi gibi görünür (uygulama simgesi, "şimdi", kaydırınca kapanır, ses + titreşim).
+   Bildirim izni verilmişse ve sayfa arka plandaysa gerçek sistem bildirimi gönderir. ?normal ile kapanır. */
+(function () {
+  'use strict';
+  if (/[?&]normal\b/.test(location.search)) { window.__nkNotif = function () {}; return; }
+  var KAYNAK = ['Salam FC', 'Hocam', 'Kılıç Ustası', 'Komşu Teyze', 'Filenin Bekçisi', 'Bakkal Mehmet Amca'];
+  function r(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var aktif = null;
+  function ding() {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      var c = new A(), t = c.currentTime;
+      [[988, 0], [1318, 0.11]].forEach(function (n) {
+        var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t + n[1]); g.gain.exponentialRampToValueAtTime(0.18, t + n[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + 0.35);
+        o.connect(g); g.connect(c.destination); o.start(t + n[1]); o.stop(t + n[1] + 0.4);
+      });
+      setTimeout(function () { c.close(); }, 900);
+    } catch (e) {}
+  }
+  function kapat(el, yon) {
+    if (!el || el.__k) return; el.__k = 1;
+    el.style.transition = 'transform .28s ease, opacity .28s ease';
+    el.style.transform = yon ? 'translateX(' + yon * 110 + '%)' : 'translateY(-130%)'; el.style.opacity = '0';
+    setTimeout(function () { el.remove(); if (aktif === el) aktif = null; }, 320);
+  }
+  function kart(baslik, govde) {
+    if (aktif) { aktif.remove(); aktif = null; }
+    var koyu = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    var bg = koyu ? '#2b2930' : '#f3edf7', fg = koyu ? '#e6e0e9' : '#1d1b20', sec = koyu ? '#cac4d0' : '#49454f';
+    var el = document.createElement('div');
+    el.style.cssText = 'position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;max-width:520px;margin:0 auto;z-index:2147483647;' +
+      'background:' + bg + ';color:' + fg + ';border-radius:26px;padding:12px 16px 14px;box-shadow:0 4px 8px 3px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.3);' +
+      'font-family:"Google Sans",Roboto,"Segoe UI",system-ui,sans-serif;transform:translateY(-130%);transition:transform .38s cubic-bezier(.2,.9,.25,1.05);touch-action:pan-y;user-select:none;';
+    var ust = document.createElement('div'); ust.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:12px;color:' + sec + ';margin-bottom:6px;';
+    var ik = document.createElement('img'); ik.src = 'logo.png'; ik.style.cssText = 'width:18px;height:18px;border-radius:50%;object-fit:cover;background:#fff;animation:none!important;';
+    var ad = document.createElement('span'); ad.textContent = 'Net Kılıcım'; ad.style.cssText = 'font-weight:600;letter-spacing:.1px;';
+    var zm = document.createElement('span'); zm.textContent = '• şimdi';
+    var ok = document.createElement('span'); ok.textContent = '⌄'; ok.style.cssText = 'margin-left:auto;font-size:16px;line-height:1;';
+    ust.appendChild(ik); ust.appendChild(ad); ust.appendChild(zm); ust.appendChild(ok);
+    var b = document.createElement('div'); b.textContent = baslik; b.style.cssText = 'font-size:14.5px;font-weight:600;line-height:20px;';
+    var g = document.createElement('div'); g.textContent = govde; g.style.cssText = 'font-size:14px;line-height:20px;color:' + sec + ';margin-top:1px;';
+    el.appendChild(ust); el.appendChild(b); el.appendChild(g); document.body.appendChild(el); aktif = el;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.style.transform = 'translateY(0)'; }); });
+    var x0 = 0, dx = 0, sur = false;
+    el.addEventListener('pointerdown', function (e) { sur = true; x0 = e.clientX; dx = 0; el.style.transition = 'none'; e.stopPropagation(); });
+    el.addEventListener('pointermove', function (e) { if (!sur) return; dx = e.clientX - x0; el.style.transform = 'translateX(' + dx + 'px)'; el.style.opacity = String(1 - Math.min(Math.abs(dx) / 260, .8)); });
+    function bit() { if (!sur) return; sur = false; if (Math.abs(dx) > 90) kapat(el, dx > 0 ? 1 : -1); else if (Math.abs(dx) < 6) kapat(el, 0); else { el.style.transition = 'transform .2s'; el.style.transform = 'translateY(0)'; el.style.opacity = '1'; } }
+    el.addEventListener('pointerup', bit); el.addEventListener('pointercancel', bit);
+    setTimeout(function () { kapat(el, 0); }, 5500);
+    ding(); try { if (navigator.vibrate) navigator.vibrate([70, 40, 70]); } catch (e) {}
+  }
+  window.__nkNotif = function (baslik, govde) {
+    var m = String(govde || '');
+    var p = /^\W*([^:]{2,24}):\s*(.+)$/.exec(m);
+    if (!baslik && p) { baslik = p[1].replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, ''); m = p[2]; }
+    m = m.replace(/^[^A-Za-z0-9ÇĞİÖŞÜçğıöşü"'(]+/, '');
+    baslik = baslik || r(KAYNAK);
+    try {
+      if (window.Notification && Notification.permission === 'granted' && document.hidden && navigator.serviceWorker) {
+        navigator.serviceWorker.ready.then(function (reg) {
+          reg.showNotification(baslik, { body: m, icon: 'logo.png', badge: 'logo.png', tag: 'nk' + Date.now(), vibrate: [100, 50, 100] });
+        }); return;
+      }
+    } catch (e) {}
+    kart(baslik, m);
+  };
+  // izin iste (ilk dokunuşta bir kez)
+  document.addEventListener('pointerdown', function once() {
+    document.removeEventListener('pointerdown', once, true);
+    try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
+  }, true);
 })();

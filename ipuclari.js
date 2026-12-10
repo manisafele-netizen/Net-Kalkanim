@@ -1,4 +1,4 @@
-/* Net Kalkanım - Sekme ipuçları: her sekmeye ilk girişte küçük bir açıklama kartı çıkar (bir kez). Tanıtım bitince ya da "Tekrar Gör" ile açılır. */
+/* Net Kılıcım - Sekme ipuçları: her sekmeye ilk girişte küçük bir açıklama kartı çıkar (bir kez). Tanıtım bitince ya da "Tekrar Gör" ile açılır. */
 (function () {
   'use strict';
   var TIPS = {

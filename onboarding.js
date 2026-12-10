@@ -1,4 +1,4 @@
-/* Net Kalkanım - Yeni tanıtım ekranı (5 kısa adım, ~30 sn). Detaylı tur, Ayarlar > Uygulama Rehberi > "Tekrar Gör" ile açılır. */
+/* Net Kılıcım - Yeni tanıtım ekranı (5 kısa adım, ~30 sn). Detaylı tur, Ayarlar > Uygulama Rehberi > "Tekrar Gör" ile açılır. */
 (function () {
   'use strict';
   var NAMES = ['Karşılama', 'İsim', 'Müfredat', 'Alan', 'Nasıl çalışır'];

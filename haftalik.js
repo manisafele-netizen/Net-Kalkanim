@@ -1,4 +1,4 @@
-/* Net Kalkanım - Haftalık özet: Pazar ve Pazartesi günleri ana sayfada son 7 günün kısa özeti. Veri bu cihazda tutulur. */
+/* Net Kılıcım - Haftalık özet: Pazar ve Pazartesi günleri ana sayfada son 7 günün kısa özeti. Veri bu cihazda tutulur. */
 (function () {
   'use strict';
   var KEY = 'nk_daystats', DIS = 'nk_wk_dismiss';

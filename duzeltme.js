@@ -1,4 +1,4 @@
-/* Net Kalkanım - Düzeltme Paketi 1
+/* Net Kılıcım - Düzeltme Paketi 1
    1) Tarayıcının verileri kendiliğinden silmesine karşı "kalıcı depolama" izni ister
    2) Telefondan çekilen büyük fotoğrafları hafıza dolmasın diye hemen küçültür
    3) Kayıtlar bir şekilde kaybolursa kullanıcıyı uyarır ve yedek dosyasını seçtirir

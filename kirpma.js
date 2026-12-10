@@ -1,4 +1,4 @@
-/* Net Kalkanım - Tam ekran kırpma
+/* Net Kılıcım - Tam ekran kırpma
    Soru ve not-cevap fotoğrafları için: köşe tutamaçlı, sürüklenebilir çerçeve, döndür ve sıfırla.
    Kendi kırpıcısıdır, internet engeline takılan harici kütüphaneye bağlı değildir.
    Eski Cropper.js ile aynı arayüzü sunar (getCroppedCanvas, destroy, rotate, reset), bu yüzden kaydetme akışı değişmez.

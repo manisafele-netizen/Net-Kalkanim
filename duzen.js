@@ -1,4 +1,4 @@
-/* Net Kalkanım - Düzenlemeler
+/* Net Kılıcım - Düzenlemeler
    1) Arşiv filtresi artık kendiliğinden açılmaz, tek dokunuşla temizlenir
    2) Derse alakasız özlü sözler çıkarıldı
    3) Soru çözerken Duolingo tarzı animasyonlar

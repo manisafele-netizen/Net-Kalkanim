@@ -1,4 +1,4 @@
-/* Net Kalkanım - Renk temaları (pastel + fosforlu neon)
+/* Net Kılıcım - Renk temaları (pastel + fosforlu neon)
    Seçim Ayarlar'da. Tema, mevcut Tailwind renklerinin (teal-*) üzerine değişkenlerle binen bir katmandır;
    neon temalar karanlık modu otomatik açar, pastel temalar kapatır. Seçim ayarlarla buluta yedeklenir (appState.tema).
    Yeni tema eklemek için THEMES listesine bir satır eklemek yeterli. */

@@ -1,4 +1,4 @@
-/* Net Kalkanım - Genel tatlılık katmanı: sadece görünüş (gölge, basma hissi, yumuşak geçiş). Yerleşimi ve işlevi değiştirmez. */
+/* Net Kılıcım - Genel tatlılık katmanı: sadece görünüş (gölge, basma hissi, yumuşak geçiş). Yerleşimi ve işlevi değiştirmez. */
 (function () {
   'use strict';
   var BTN = 'button[class*="bg-teal-"],button[class*="bg-rose-"],button[class*="bg-emerald-"],button[class*="bg-sky-"],button[class*="bg-indigo-"],button[class*="bg-violet-"],button[class*="bg-gradient-to"]';

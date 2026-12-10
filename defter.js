@@ -1,4 +1,4 @@
-/* Net Kalkanım - Konu Defteri
+/* Net Kılıcım - Konu Defteri
    AYT derslerinin tüm konuları; her konuda 3 tik: 1) Çalıştım  2) Tekrar ettim  3) 2. tekrarı ettim.
    Veri appState.defter içinde: { "AYT MATEMATİK|Temel Kavramlar": { c:[1,0,0], t:zaman } } — ayarlarla buluta yedeklenir,
    cihazlar arasında en yeni değişiklik kazanır. */

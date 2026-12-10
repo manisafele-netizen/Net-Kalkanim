@@ -1,4 +1,4 @@
-/* Net Kalkanım - Ayarlar sekmesini bölümlere ayırır
+/* Net Kılıcım - Ayarlar sekmesini bölümlere ayırır
    Mevcut satırları (karanlık mod, alan, yedek, bildirim...) silmeden başlıklı gruplara TAŞIR.
    Satırlar taşındığı için düğmeleri ve ayarları aynen çalışmaya devam eder. */
 (function () {

@@ -1,6 +1,6 @@
 // Sürüm numarasını artık elle değiştirmen gerekmiyor: uygulama dosyaları her açılışta
 // internetten kontrol edilir, internet yoksa kayıtlı kopya kullanılır.
-const CACHE_NAME = 'net-kalkanim-v163';
+const CACHE_NAME = 'net-kalkanim-v164';
 
 const APP_SHELL = [
   './',
@@ -149,7 +149,7 @@ self.addEventListener('fetch', event => {
 
 // Günlük hatırlatma bildirimi
 self.addEventListener('push', event => {
-  let data = { title: 'Net Kalkanım', body: 'Bugün tekrar zamanı!', url: './' };
+  let data = { title: 'Net Kılıcım', body: 'Bugün tekrar zamanı!', url: './' };
   try { if (event.data) data = Object.assign(data, event.data.json()); } catch (e) {}
   event.waitUntil(
     self.registration.showNotification(data.title, {

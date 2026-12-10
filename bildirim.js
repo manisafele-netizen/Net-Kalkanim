@@ -1,4 +1,4 @@
-/* Net Kalkanım - Günlük Hatırlatma Bildirimi
+/* Net Kılıcım - Günlük Hatırlatma Bildirimi
    Ayarlar'a bir kart ekler. Açılınca her gün seçilen saatte "Bugün X soru ve Y not tekrarın var" bildirimi gelir.
    Bildirim kullanıcının kurtarma koduna bağlanır, yani yedeklenen veriden sayılır ve telefon değişse bile devam eder. */
 (function () {
@@ -161,7 +161,7 @@
       return;
     }
     if (Notification.permission === 'denied') {
-      lock('Bildirim izni kapalı. Telefon ayarlarından Net Kalkanım için bildirimi aç.');
+      lock('Bildirim izni kapalı. Telefon ayarlarından Net Kılıcım için bildirimi aç.');
       return;
     }
     tg.classList.remove('hidden');

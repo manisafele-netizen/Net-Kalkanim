@@ -1,4 +1,4 @@
-/* Net Kalkanım - tek seferlik veri düzeltmeleri
+/* Net Kılıcım - tek seferlik veri düzeltmeleri
    Sadece daha önce toplu eklenen denemeleri (id 1763000000000 ile başlayanlar) olan hesapta çalışır; diğer kullanıcılara dokunmaz. */
 (function () {
   'use strict';
@@ -36,7 +36,7 @@
   (function wait() { if (run()) return; if (++tries < 60) setTimeout(wait, 500); })();
 })();
 
-/* SALAM FC - arkaplan filigranı (tıklamayı engellemez, tüm ekranlarda görünür) */
+/* SALAM FC - arkaplan filigranı (ekranın ortasında, tıklamayı engellemez, tüm ekranlarda görünür) */
 (function () {
   'use strict';
   function ekle() {
@@ -49,14 +49,14 @@
     } catch (e) {}
     var k = document.createElement('div');
     k.id = 'salam-fc-katman';
-    k.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;align-items:center;';
-    for (var i = 0; i < 4; i++) {
+    k.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;';
+    ['SALAM', 'FC'].forEach(function (t) {
       var m = document.createElement('div');
-      m.textContent = 'SALAM FC';
-      m.style.cssText = 'font-family:"Bungee Shade",Impact,"Arial Black",sans-serif;font-size:22vw;line-height:1;white-space:nowrap;' +
-        'color:rgba(220,30,60,.16);text-shadow:0 0 18px rgba(255,200,0,.18);transform:rotate(-12deg);user-select:none;';
+      m.textContent = t;
+      m.style.cssText = 'font-family:"Bungee Shade",Impact,"Arial Black",sans-serif;font-size:min(18vw,20vh);line-height:1.05;max-width:100vw;' +
+        'color:rgba(220,30,60,.18);text-shadow:0 0 18px rgba(255,200,0,.2);user-select:none;';
       k.appendChild(m);
-    }
+    });
     document.body.appendChild(k);
   }
   if (document.body) ekle(); else document.addEventListener('DOMContentLoaded', ekle);

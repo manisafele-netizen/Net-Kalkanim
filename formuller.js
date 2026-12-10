@@ -1,4 +1,4 @@
-/* Net Kalkanım - Formüller
+/* Net Kılıcım - Formüller
    Derslere göre dizilmiş, arama yapılabilen bir formül başvuru bölümü. İstenen formül "Tekrara ekle" ile not kartı olarak tekrar kutularına eklenir.
    - Hazır formüller (BUILTIN): herkeste görünür. Yeni formül eklemek için listeye bir satır eklemek yeterli.
    - Kişisel formüller: kullanıcı ekler (elle ya da Gemini ile), ayarlarla birlikte buluta yedeklenir (appState.formuller).

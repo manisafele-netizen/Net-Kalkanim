@@ -1,4 +1,4 @@
-/* Net Kalkanım - Hocaya Sorulacaklar
+/* Net Kılıcım - Hocaya Sorulacaklar
    Anlamadığın soruları hızlıca biriktir. Tekrar döngüsüne girmezler, ayrı bir yerde durur.
    Hocadan cevabı alınca bir dokunuşla "soru" ya da "not" olarak asıl arşivine eklersin.
    Kayıtlar bulut yedeğe de dahildir. */

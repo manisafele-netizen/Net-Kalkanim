@@ -1,4 +1,4 @@
-/* Net Kalkanım - Deneme "Analiz Edildi" İşareti
+/* Net Kılıcım - Deneme "Analiz Edildi" İşareti
    Deneme detayında "Analiz edildi olarak işaretle" düğmesi çıkar; listede de her denemenin
    yanındaki küçük kutucukla içeri girmeden işaretlenebilir. İşaretlenen deneme,
    Denemeler listesinde yeşile bürünür ve üzerinde "Analiz edildi" yazar.

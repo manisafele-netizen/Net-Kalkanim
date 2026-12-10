@@ -1,4 +1,4 @@
-/* Net Kalkanım - Bulut Yedek (Supabase)
+/* Net Kılıcım - Bulut Yedek (Supabase)
    - Her kullanıcıya rastgele bir "Kurtarma Kodu" verir (giriş şifresi gibi çalışır)
    - Soruları, notları, fotoğrafları ve ayarları arka planda buluta kopyalar
    - Veriler silinirse ya da telefon değişirse kodla geri getirir
@@ -570,7 +570,7 @@
   function storeCredential(code) {
     try {
       if (window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
-        navigator.credentials.store(new PasswordCredential({ id: 'Net Kalkanım yedek kodu', name: 'Net Kalkanım', password: code })).catch(function () {});
+        navigator.credentials.store(new PasswordCredential({ id: 'Net Kılıcım yedek kodu', name: 'Net Kılıcım', password: code })).catch(function () {});
       }
     } catch (e) {}
   }

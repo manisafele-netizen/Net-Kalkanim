@@ -1,4 +1,4 @@
-/* Net Kalkanım - Oyunlaştırma (Duolingo tarzı seri, XP, günlük hedef)
+/* Net Kılıcım - Oyunlaştırma (Duolingo tarzı seri, XP, günlük hedef)
    - Ana ekranda büyük seri kartı: alev, günlük seri, toplam XP, günlük hedef halkası
    - Soru çözünce +2 XP, deneme analiz edince +10 XP, günlük hedef dolunca +20 XP bonus
    - Seri o gün ilk kez devam edince tam ekran alev animasyonu (sönükken yanar)
@@ -65,7 +65,7 @@
     { id: 'n25', name: '25 Not', desc: '25 not ekle', ok: function (c) { return c.notes >= 25; }, icon: NOTE_D, c: '#fbbf24,#b45309' },
     { id: 'f1', name: 'Formülcü', desc: 'Kendi formülünü ekle', ok: function (c) { return c.formul >= 1; }, icon: SIGMA_D, c: '#f472b6,#be185d' },
     { id: 'th5', name: 'Renk Avcısı', desc: '5 farklı temayı dene', ok: function (c) { return c.themes >= 5; }, icon: PALETTE_D, c: '#f0abfc,#c026d3' },
-    { id: 'sh1', name: 'Kurtarıldın', desc: 'Seri kalkanı serini kurtarsın', ok: function (c) { return c.shield; }, icon: SHIELD_D, c: '#38bdf8,#2563eb' },
+    { id: 'sh1', name: 'Kurtarıldın', desc: 'Seri kılıcı serini kurtarsın', ok: function (c) { return c.shield; }, icon: SHIELD_D, c: '#38bdf8,#2563eb' },
     { id: 'night', name: 'Gece Kuşu', desc: 'Gece 00:00 – 05:00 arası çalış', ok: function (c) { return c.night; }, icon: MOON_D, c: '#6366f1,#1e1b4b' },
     { id: 'early', name: 'Erkenci', desc: 'Sabah 05:00 – 07:00 arası çalış', ok: function (c) { return c.early; }, icon: SUN_D, c: '#fde047,#f97316' },
     { id: 'x100', name: '100 XP',  desc: 'Toplam 100 XP topla',  ok: function (c) { return c.xp >= 100; }, icon: BOLT_D, c: '#a78bfa,#7c3aed' },
@@ -88,7 +88,7 @@
     if (o.day !== t) { o.day = t; o.dayXp = 0; o.paid = []; o.addN = 0; }
     if (typeof o.dayXp !== 'number') o.dayXp = 0;
     if (!Array.isArray(o.paid)) o.paid = [];
-    if (typeof o.shields !== 'number') o.shields = 1;      // başlangıçta 1 seri kalkanı
+    if (typeof o.shields !== 'number') o.shields = 1;      // başlangıçta 1 seri kılıcı
     if (!Array.isArray(o.badges)) o.badges = [];
     if (!Array.isArray(o.frozen)) o.frozen = [];
     return o;
@@ -308,7 +308,7 @@
           '<div class="nk-o-sub" id="nk-o-sub"></div>' +
           '<div class="nk-o-xp" style="display:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="' + BOLT_D + '"/></svg><span><span id="nk-o-xp">0</span> XP</span></div>' +
           '<div class="nk-o-chips">' +
-          '<span class="nk-o-chip" id="nk-o-shield"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="' + SHIELD_D + '"/></svg><span id="nk-o-shn">0</span> kalkan</span>' +
+          '<span class="nk-o-chip" id="nk-o-shield"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="' + SHIELD_D + '"/></svg><span id="nk-o-shn">0</span> kılıç</span>' +
           '<button type="button" class="nk-o-chip" id="nk-o-badgebtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="' + STAR_D + '"/></svg><span id="nk-o-bdn">0</span> rozet</button>' + '</div>' +
         '</div>' +
         '<div class="nk-o-ringbox" id="nk-o-ringbox">' + ringSVG(54, 6, '#ffffff', 'rgba(255,255,255,.28)') +
@@ -530,10 +530,10 @@
     }, 1000);
   }
 
-  /* ---------- Seri kalkanı, seviye, rozetler ---------- */
+  /* ---------- Seri kılıcı, seviye, rozetler ---------- */
   function dayStr(offset) { var d = getNowTR(); d.setDate(d.getDate() + offset); return formatDate(d); }
 
-  // Dün tekrar yapılmadıysa ama önceki gün yapıldıysa ve kalkan varsa: dünü kurtarır, seri kopmaz
+  // Dün tekrar yapılmadıysa ama önceki gün yapıldıysa ve kılıç varsa: dünü kurtarır, seri kopmaz
   function applyShield(o) {
     var days = appState.activityDays || [];
     var y = dayStr(-1), y2 = dayStr(-2);
@@ -547,14 +547,14 @@
     enqueue(0, function (done) { showShieldUsed(o.shields, done); });
   }
 
-  // Her 7 günlük seride yeni kalkan (en fazla 2)
+  // Her 7 günlük seride yeni kılıç (en fazla 2)
   function checkShieldEarn(o, streak) {
     if (!activeToday() || streak < 1 || streak % 7 !== 0) return;
     if (o.shieldEarnDay === today() || o.shields >= MAX_SHIELDS) return;
     o.shields++;
     o.shieldEarnDay = today();
     persist();
-    try { if (typeof showToast === 'function') showToast('Yeni seri kalkanı kazandın!'); } catch (e) {}
+    try { if (typeof showToast === 'function') showToast('Yeni seri kılıcı kazandın!'); } catch (e) {}
   }
 
   var lastLevel = 0;
@@ -609,8 +609,8 @@
   }
 
   function showShieldUsed(left, done) {
-    simpleOverlay(SHIELD_D, 'linear-gradient(135deg,#38bdf8,#2563eb)', 'Seri kalkanın seni kurtardı!',
-      'Dün tekrar yapmadın ama kalkanın zinciri korudu. Kalan kalkan: ' + left + '. Her 7 günlük seride yeni kalkan kazanırsın.', done);
+    simpleOverlay(SHIELD_D, 'linear-gradient(135deg,#38bdf8,#2563eb)', 'Seri kılıcın seni kurtardı!',
+      'Dün tekrar yapmadın ama kılıcın zinciri korudu. Kalan kılıç: ' + left + '. Her 7 günlük seride yeni kılıç kazanırsın.', done);
   }
 
   function showLevelUp(lv, done) {

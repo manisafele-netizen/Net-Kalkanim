@@ -1,4 +1,4 @@
-/* Net Kalkanım - "Yenilikler" tanıtımı
+/* Net Kılıcım - "Yenilikler" tanıtımı
    Büyük bir güncelleme geldiğinde kullanıcıya bir kez, kaydırmalı kısa bir tanıtım gösterir.
    Yeni sürümde tanıtımı yeniden göstermek için VERSION değerini ve SLIDES listesini güncelle. */
 (function () {
@@ -10,7 +10,7 @@
 
   var SLIDES = [
     { id: 'seri', c: '#fb923c,#ef4444', icon: 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z',
-      title: 'Seri, XP ve Seviyeler', text: 'Her gün tekrar yap, serini ve XP\'ni büyüt. Bir günü kaçırırsan Seri Kalkanı serini kurtarır. Rozetler kazan, seviye atla.' },
+      title: 'Seri, XP ve Seviyeler', text: 'Her gün tekrar yap, serini ve XP\'ni büyüt. Bir günü kaçırırsan Seri Kılıcı serini kurtarır. Rozetler kazan, seviye atla.' },
     { id: 'profil', c: '#14b8a6,#059669', icon: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
       title: 'Yeni Profil', text: 'Adını yazdın mı uygulama sana adınla seslenir. Seviyeni, XP\'ni ve rozetlerini profilinde gör. Profil ekranından adını ve avatarını değiştirebilirsin.' },
     { id: 'gemini', c: '#a78bfa,#7c3aed', icon: 'M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z',

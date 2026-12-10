@@ -1,4 +1,4 @@
-/* Net Kalkanım - Uygulama İçi Kamera
+/* Net Kılıcım - Uygulama İçi Kamera
    Kamera düğmesine basınca telefonun kamera uygulamasına geçmek yerine, uygulamanın içinde canlı görüntü açılır.
    Böylece uygulama arka plana düşmez, telefon onu hafıza için kapatıp yeniden başlatmaz.
    Çekilen fotoğraf mevcut kırpma ekranına gider. Kamera izni verilmezse galeri düğmesi çalışmaya devam eder. */

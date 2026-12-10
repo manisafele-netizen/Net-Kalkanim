@@ -1,4 +1,4 @@
-/* Net Kalkanım - Uygulama Geneli Animasyonlar
+/* Net Kılıcım - Uygulama Geneli Animasyonlar
    Soru çözme ekranındaki Duolingo hissini diğer ekranlara küçük ve hızlı dokunuşlarla taşır.
    Sadece görünüm: hiçbir veriye ya da işleve dokunmaz. "Hareketi azalt" ayarı açık telefonlarda kendiliğinden kısılır. */
 (function () {

@@ -1,4 +1,4 @@
-/* Net Kalkanım - Uygulamalı tanıtım: örnek bir TYT Biyoloji kartı hazırlanır, kullanıcı ana sayfadan başlayıp kartı gerçekten çözer.
+/* Net Kılıcım - Uygulamalı tanıtım: örnek bir TYT Biyoloji kartı hazırlanır, kullanıcı ana sayfadan başlayıp kartı gerçekten çözer.
    Her adımda sadece dokunulacak yer parlar. Bitince örnek kart silinir. */
 (function () {
   'use strict';

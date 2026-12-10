@@ -1,4 +1,4 @@
-/* Net Kalkanım - Kalem seti: renk paleti + fosforlu kalem (tekrar ve kamp ekranları) */
+/* Net Kılıcım - Kalem seti: renk paleti + fosforlu kalem (tekrar ve kamp ekranları) */
 (function () {
   'use strict';
   var P = (window.__nkPen = window.__nkPen || { color: '#e11d48', hl: false, penSeen: false });

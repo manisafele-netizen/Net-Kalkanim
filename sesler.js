@@ -1,4 +1,4 @@
-/* Net Kalkanım - Ses efektleri: dosya yok, telefonda üretilir. Doğru/yanlış cevap, zorluk seçimi, günün kartları bitince.
+/* Net Kılıcım - Ses efektleri: dosya yok, telefonda üretilir. Doğru/yanlış cevap, zorluk seçimi, günün kartları bitince.
    Ayarlar > "Ses efektleri" ile kapatılır (bu cihazda saklanır). */
 (function () {
   'use strict';

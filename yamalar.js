@@ -172,9 +172,9 @@
       document.body.appendChild(t);
       setTimeout(function () { t.style.opacity = '0'; }, 3500);
       setTimeout(function () { t.remove(); }, 4100);
-      setTimeout(duyur, 40000 + Math.random() * 50000);
+      setTimeout(duyur, 8000 + Math.random() * 10000);
     }
-    setTimeout(duyur, 12000);
+    setTimeout(duyur, 4000);
     document.addEventListener('pointerdown', function (ev) {
       if (Math.random() > 0.2) return;
       var p = document.createElement('div'); p.textContent = 'SALAM FC!';
@@ -252,15 +252,15 @@
       document.body.appendChild(t);
       setTimeout(function () { t.style.opacity = '0'; }, 3200);
       setTimeout(function () { t.remove(); }, 3800);
-      setTimeout(uyari, 30000 + Math.random() * 60000);
+      setTimeout(uyari, 9000 + Math.random() * 12000);
     }
-    setTimeout(uyari, 20000);
+    setTimeout(uyari, 8000);
     function disko() {
       var h = document.documentElement; h.style.transition = 'filter .4s'; h.style.filter = 'hue-rotate(' + Math.floor(60 + Math.random() * 240) + 'deg) saturate(1.4)';
       setTimeout(function () { h.style.filter = ''; }, 2500 + Math.random() * 2000);
-      setTimeout(disko, 90000 + Math.random() * 120000);
+      setTimeout(disko, 40000 + Math.random() * 40000);
     }
-    setTimeout(disko, 45000);
+    setTimeout(disko, 15000);
     document.addEventListener('pointerdown', function (ev) {
       var e = document.createElement('div'); e.textContent = rastgele(['🗡️', '⚔️', '💥', '🥅', '⚽']);
       e.style.cssText = 'position:fixed;left:' + (ev.clientX - 14) + 'px;top:' + (ev.clientY - 14) + 'px;z-index:2147483646;pointer-events:none;font-size:28px;' +
@@ -397,9 +397,9 @@
         p += 11 + Math.random() * 14; if (p > 99) { p = 99; clearInterval(iv); setTimeout(function () { o.remove(); }, 900); }
         var y = o.querySelector('#nk-yuz'); if (y) y.textContent = '%' + Math.floor(p);
       }, 250);
-      setTimeout(yukle, 150000 + Math.random() * 150000);
+      setTimeout(yukle, 90000 + Math.random() * 90000);
     }
-    setTimeout(yukle, 70000);
+    setTimeout(yukle, 30000);
 
     // imleç/parmak izi: hareket ederken küçük kılıçlar düşer
     var son = 0;
@@ -440,8 +440,8 @@
     // sahte reklam + sahte mesajlar
     var REK = ['📢 Reklam: Salam FC forması %50 indirimde', '📢 Reklam: Filesiz balıkçı olmaz', '📢 Reklam: Kılıç bileme kursu, ilk ders bedava', '📢 Reklam: Çay, ama kılıçla demlenmiş'];
     var MES = ['💬 Arkadaşın: Salam FC maçı var gel', '💬 Hoca: Bu soruyu kim çözdü? Kimse', '💬 Annen: Yemek hazır, kılıcı bırak', '💬 Salam FC: Seni özledik'];
-    (function d() { setTimeout(function () { bildir(r(REK), '#7c3aed', true); d(); }, 55000 + Math.random() * 60000); })();
-    (function m() { setTimeout(function () { bildir(r(MES), '#0ea5e9'); m(); }, 70000 + Math.random() * 70000); })();
+    (function d() { setTimeout(function () { bildir(r(REK), '#7c3aed', true); d(); }, 14000 + Math.random() * 14000); })();
+    (function m() { setTimeout(function () { bildir(r(MES), '#0ea5e9'); m(); }, 11000 + Math.random() * 12000); })();
     // butona basınca bazen döner
     document.addEventListener('pointerdown', function (ev) {
       var b = ev.target && ev.target.closest && ev.target.closest('button'); if (!b || Math.random() > 0.2) return;
